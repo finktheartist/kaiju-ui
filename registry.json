@@ -70,7 +70,7 @@
       "name": "drop",
       "type": "registry:file",
       "title": "Kaiju UI File drop",
-      "description": "A file drop. A giant toad holds its mouth open with its tongue laid out as a road, and a small red car carries the file. Drag the car into the mouth, or press it, and the toad eats it. One file of about 0.7 MB with its artwork inside it, no dependencies, defines <kaiju-drop>.",
+      "description": "A red car carries your file. Drag it from the right and a giant toad sticks out its tongue. Let go on the tongue to attach the file, or press the car to play the whole bite. One file of about 1.0 MB with its artwork inside it, no dependencies, defines <kaiju-drop>.",
       "author": "Justin Finkelman <https://github.com/finktheartist>",
       "categories": [
         "file",

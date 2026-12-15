@@ -1,6 +1,6 @@
 # File drop
 
-A file drop. A giant toad holds its mouth open with its tongue laid out as a road, and a small red car is parked at the end of it. Choose a file with Browse, or drag one onto the scene, and it is loaded onto the car. Drag the car up the tongue into the mouth, or press the car to send it by itself, and the toad snaps shut on it. With no file, the car is a demonstration you can feed over and over.
+A red car waits on the right and the toad keeps its mouth shut. Choose a file with Browse to load the car. Start dragging and the toad sticks out its tongue. Drop the car there to attach the file. You can also press the car or drop a file directly on the tongue. The empty car lets you try the whole sequence.
 
 One of sixteen files in this repo. Same idea in each (an ordinary control staged as a scene from a monster movie shot on miniatures), different control.
 
@@ -15,7 +15,7 @@ python3 -m http.server 8000     # from the repo folder
 
 ## Use it
 
-`drop.js` is the whole control: one file of about 0.7 MB with its artwork inside it, and no dependencies.
+`drop.js` is the whole control: one file of about 1.0 MB with its artwork inside it, and no dependencies.
 
 ```html
 <script src="drop.js"></script>
@@ -38,9 +38,9 @@ el.addEventListener('change', () => {
 
 | you | it |
 |---|---|
-| drag the car toward the mouth | the jaw opens wider the closer it gets; "Release!" when it is in range |
-| let go in the mouth, or press the car | the car runs up the tongue and the toad snaps shut: "Chomp!" |
-| let go short of the mouth | the car rolls back to where it was parked |
+| start dragging the car | the mouth opens and the tongue rolls out toward the car |
+| let go on the tongue, or press the car | the tongue pulls the car in and the toad snaps its jaws shut |
+| miss the tongue | the car rolls back to the right and the mouth closes |
 | after a file is eaten | the row shows the file name as attached; × clears it and a new car arrives |
 
 With `prefers-reduced-motion` the scene goes straight to each end state and holds still.

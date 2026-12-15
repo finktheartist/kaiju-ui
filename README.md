@@ -15,7 +15,7 @@ By [Justin Finkelman](https://finktheartist.tech) · [@crtvTeknologist on X](htt
 | [Password](password/) | `<kaiju-password>` | Steel blast doors with a monster in the doorway. Helicopters shoot at it as you type. The stronger the password, the further it is driven back; a strong one shuts the doors and three clasps lock. |
 | [Accordion](accordion/) | `<kaiju-accordion>` | Story, Cast, Credits. Opening a row tears the paper, and a different monster looks out of each. |
 | [Progress](progress/) | `<kaiju-progress>` | A lattice tower that turns red from the ground up while a small monster climbs it and a helicopter circles the top. |
-| [File drop](drop/) | `<kaiju-drop>` | A giant toad with its tongue laid out as a road. A red car carries the file into its mouth. |
+| [File drop](drop/) | `<kaiju-drop>` | Drag the red car onto a giant toad’s tongue to attach a file. |
 | [Checklist](checklist/) | `<kaiju-checklist>` | Four checkboxes beside an overhead model of four city blocks. Check a task and a tentacle comes down on its block; uncheck it and the block is rebuilt. |
 | [Showtime](radio/) | `<kaiju-radio>` | A radio group of three showings. The hatchling for the one you pick wakes up in front of a red sun. |
 | [Send](send/) | `<kaiju-send>` | Hold to confirm, from a cockpit. Hold and you fly at the monster; let go early and you pull away. |

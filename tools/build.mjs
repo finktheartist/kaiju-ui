@@ -64,7 +64,7 @@ const ART={
 ${art.map((f) => ` '${f}':'${uri(join(dir, f))}',`).join('\n')}
 }
 const CSS={
-${Object.entries(c.css).map(([k, f]) => ` '${k}':${JSON.stringify(text(f))},`).join('\n')}
+${Object.entries(c.css).map(([k, f]) => ` '${k}':${JSON.stringify(text(f) + (name === 'drop' ? '\n' + text('src/closeup/drop.css') : ''))},`).join('\n')}
 }
 // ---- core.js
 ${core}
