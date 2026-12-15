@@ -5,7 +5,9 @@
 const jaw={
  lip:new Path2D('M300 0H1024V413L721 345L648 308L584 308L497 287L462 251L300 268Z'),
  teeth:new Path2D('M330 442L347 427L372 416L423 406L469 392L505 392L531 389L550 372L573 381L593 357L607 362L616 346L757 257L800 258V536H325Z'),
- tongue:new Path2D('M0 276H210L389 320L466 339Q520 324 617 356L600 373L548 373L451 399L343 426L327 453H0Z')
+ tongue:new Path2D('M0 276H210L389 320L466 339Q520 324 617 356L600 373L548 373L451 399L343 426L327 453H0Z'),
+ // The band teeth.sh cut the gaps from, a little wider.
+ gaps:new Path2D('M340 421L345 418L370 407L422 397L468 383L530 380L548 363L592 348L620 335L628 398L594 403L551 415L501 428L451 441L401 453L353 466Z')
 }
 // The plates face left and this scene faces right. One transform carries
 // every plate, clip path and tongue offset in the plates' own coordinates.
@@ -134,7 +136,7 @@ class Tow extends KaijuDelivery.Delivery{
 }
 class Gulp extends Scene{
  W=768;H=512
- files=['jaw','ajar','shut']
+ files=['jaw','teeth','ajar','shut']
  markup=KaijuDelivery.markup.replace('<span class="filename"></span></button>','</button><button type="button" class="filename"></button>')+'<p class="hint"></p>'
  bind(){
    this.section.classList.add('gulp')
@@ -196,7 +198,14 @@ class Gulp extends Scene{
      g.beginPath();g.moveTo(456,241);g.quadraticCurveTo(490,292,459,350)
      g.quadraticCurveTo(452,398,404,414);g.lineTo(542,441);g.lineTo(722,359);g.lineTo(731,218);g.lineTo(496,212)
      g.closePath();g.fillStyle='#0d0906';g.fill()
-     g.save();g.clip(jaw.teeth);g.drawImage(this.jaw,0,0,768,512);g.restore()
+     // The teeth plate has its dark gaps cut out (teeth.sh). Behind them the
+     // tongue's underside fills the jaw, in shadow, so the gaps read as flesh.
+     g.save();g.clip(jaw.gaps)
+     g.fillStyle='#0d0906';g.fill(jaw.gaps)
+     g.save();g.translate(shift,fall+20);g.clip(jaw.tongue);g.drawImage(this.jaw,0,0,768,512);g.restore()
+     g.fillStyle='rgba(28,5,3,.45)';g.fill(jaw.gaps)
+     g.restore()
+     g.save();g.clip(jaw.teeth);g.drawImage(this.teeth,0,0,768,512);g.restore()
      g.save()
      g.beginPath()
      g.moveTo(0,244);g.lineTo(531,231);g.lineTo(612,357)
