@@ -115,22 +115,22 @@ function set(el,hero=false){
  text.replaceWith(label)
  el.insertAdjacentHTML('beforeend',svg)
 }
-// ド, バ, リ, シ and ャ come from the original one-sheet drawings. The new kana
-// use the same 100-unit square. A small ッ occupies less space at the end.
+// \u30c9, \u30d0, \u30ea, \u30b7 and \u30e3 come from the original one-sheet drawings. The new kana
+// use the same 100-unit square. A small \u30c3 occupies less space at the end.
 const kana={
- シ:'M12 5L49 15 43 36 4 24ZM5 33L39 43 34 63 0 53ZM12 76L48 60 82 20 98 40 64 79 26 99Z',
- ャ:'M17 8L41 3 47 24 87 13 99 28 80 69 59 60 68 43 53 46 66 91 43 98 29 53 7 60 1 38 23 31Z',
- ド:'M15 2H43V32L91 50 80 75 42 58 44 98 16 96ZM55 6L69 3 76 25 63 28ZM74 3L88 0 96 21 81 24Z',
- リ:'M8 9H34L35 59 9 61ZM59 2L88 4 85 61 70 82 34 99 17 80 51 63 59 49Z',
- バ:'M16 22L42 26 36 65 18 96 0 80 11 55ZM48 29L71 23 99 81 75 94ZM61 5L75 3 81 22 69 25ZM80 3L93 1 99 20 86 22Z',
- カ:'M34 1L60 2 58 20 96 17 90 84 78 97 50 96 44 74 65 75 70 42 54 43 42 74 17 99 0 80 21 61 28 45 3 46 5 23 32 22Z',
- タ:'M30 2L57 4 54 14 96 10 94 34 79 67 58 88 23 100 9 79 44 67 29 55 42 39 61 51 68 34 40 35 17 60 0 44 19 25Z',
- ン:'M7 4L46 23 32 45 0 23ZM9 73L47 57 79 15 98 35 66 78 18 99Z',
- チ:'M73 0L91 20 63 27 63 38 97 35 97 57 61 60 53 81 26 100 7 82 29 71 35 61 1 63 1 41 37 39 37 31 12 33 6 12 39 9Z',
- ッ:'M3 23L23 15 35 48 15 57ZM32 14L53 7 64 40 44 48ZM70 8L96 14 82 63 57 87 26 98 11 76 42 66 61 48Z',
- ガ:'M33 5L55 3 54 24 94 21 86 86 76 98 49 95 43 75 64 76 69 45 51 46 41 76 15 98 0 81 21 60 27 46 3 49 3 27 31 26ZM59 2L71 1 77 18 64 20ZM78 1H91L97 17 84 19Z',
- ゴ:'M3 22L94 19 89 96 63 98 63 92 2 95 3 72 66 69 68 43 3 46ZM57 1H71L76 16 62 18ZM77 0H91L98 16 84 17Z',
- ー:'M1 36L98 34 95 62 3 65Z'
+ \u30b7:'M12 5L49 15 43 36 4 24ZM5 33L39 43 34 63 0 53ZM12 76L48 60 82 20 98 40 64 79 26 99Z',
+ \u30e3:'M17 8L41 3 47 24 87 13 99 28 80 69 59 60 68 43 53 46 66 91 43 98 29 53 7 60 1 38 23 31Z',
+ \u30c9:'M15 2H43V32L91 50 80 75 42 58 44 98 16 96ZM55 6L69 3 76 25 63 28ZM74 3L88 0 96 21 81 24Z',
+ \u30ea:'M8 9H34L35 59 9 61ZM59 2L88 4 85 61 70 82 34 99 17 80 51 63 59 49Z',
+ \u30d0:'M16 22L42 26 36 65 18 96 0 80 11 55ZM48 29L71 23 99 81 75 94ZM61 5L75 3 81 22 69 25ZM80 3L93 1 99 20 86 22Z',
+ \u30ab:'M34 1L60 2 58 20 96 17 90 84 78 97 50 96 44 74 65 75 70 42 54 43 42 74 17 99 0 80 21 61 28 45 3 46 5 23 32 22Z',
+ \u30bf:'M30 2L57 4 54 14 96 10 94 34 79 67 58 88 23 100 9 79 44 67 29 55 42 39 61 51 68 34 40 35 17 60 0 44 19 25Z',
+ \u30f3:'M7 4L46 23 32 45 0 23ZM9 73L47 57 79 15 98 35 66 78 18 99Z',
+ \u30c1:'M73 0L91 20 63 27 63 38 97 35 97 57 61 60 53 81 26 100 7 82 29 71 35 61 1 63 1 41 37 39 37 31 12 33 6 12 39 9Z',
+ \u30c3:'M3 23L23 15 35 48 15 57ZM32 14L53 7 64 40 44 48ZM70 8L96 14 82 63 57 87 26 98 11 76 42 66 61 48Z',
+ \u30ac:'M33 5L55 3 54 24 94 21 86 86 76 98 49 95 43 75 64 76 69 45 51 46 41 76 15 98 0 81 21 60 27 46 3 49 3 27 31 26ZM59 2L71 1 77 18 64 20ZM78 1H91L97 17 84 19Z',
+ \u30b4:'M3 22L94 19 89 96 63 98 63 92 2 95 3 72 66 69 68 43 3 46ZM57 1H71L76 16 62 18ZM77 0H91L98 16 84 17Z',
+ \u30fc:'M1 36L98 34 95 62 3 65Z'
 }
 const glyphs=Object.fromEntries(Object.entries(kana).map(([k,v])=>[k,new Path2D(v)]))
 const clamp=x=>Math.max(0,Math.min(1,x))
@@ -144,7 +144,7 @@ function burst(g,text,x,y,em,angle,age,ink){
  let u=0
  for(const [i,ch] of [...text].entries()){
   const delay=age-i*.036
-  const s=(ch==='ッ'?.61:ch==='ャ'?.67:i===0?1:i===1?.9:.83)
+  const s=(ch==='\u30c3'?.61:ch==='\u30e3'?.67:i===0?1:i===1?.9:.83)
   if(delay>=0){
    const bounce=.32+.68*ease(delay/.065)+.17*Math.exp(-(((delay-.078)/.052)**2))
    chars.push({p:glyphs[ch],x:u+em*s*.5,y:(1-s)*em+em*s*.5-1.45*i,s:s*em/100*bounce,rot:[-.12,.056,-.025,.12][i]})
@@ -176,7 +176,7 @@ function stamp(parent){
    const t=(now-start)/1000
    if(t>=1.19||!c.isConnected){c.remove();return}
    g.clearRect(0,0,88,42)
-   burst(g,'カシャッ',9,14,20,-.11,t,'#fa3920')
+   burst(g,'\u30ab\u30b7\u30e3\u30c3',9,14,20,-.11,t,'#fa3920')
    requestAnimationFrame(draw)
  }
  requestAnimationFrame(draw)
@@ -479,7 +479,7 @@ class Effects{
    if(this.t-site.hit<1.15)return
    site.hit=this.t+delay
    if(!this.sound||this.t-this.sound.t>.81){
-     const word=this.eye?'カチッ':this.rail?(this.turn%2?'ゴゴゴ':'ガタン'):site.id===3?'バリッ':site.id===0?'ドカン':'ドーン'
+     const word=this.eye?'\u30ab\u30c1\u30c3':this.rail?(this.turn%2?'\u30b4\u30b4\u30b4':'\u30ac\u30bf\u30f3'):site.id===3?'\u30d0\u30ea\u30c3':site.id===0?'\u30c9\u30ab\u30f3':'\u30c9\u30fc\u30f3'
      this.sound={t:site.hit,side:site.x>this.w/2?1:-1,word}
    }
    this.lastHit=site.hit
@@ -1142,13 +1142,13 @@ class Stage{
    if(k==='agent'&&this.c.value!=='done')return
    if(k==='trim'&&t-this.event<.83)return
    this.event=t
-   this.word={night:n?'バリッ':'カチッ',timer:'ゴゴゴ',rating:n===5?'ドーン':'カチッ',trim:'カシャッ',takes:n>+prev?'ドン':'カチッ',send:'ガタン',agent:'カチッ',volume:'ゴゴゴ'}[k]
+   this.word={night:n?'\u30d0\u30ea\u30c3':'\u30ab\u30c1\u30c3',timer:'\u30b4\u30b4\u30b4',rating:n===5?'\u30c9\u30fc\u30f3':'\u30ab\u30c1\u30c3',trim:'\u30ab\u30b7\u30e3\u30c3',takes:n>+prev?'\u30c9\u30f3':'\u30ab\u30c1\u30c3',send:'\u30ac\u30bf\u30f3',agent:'\u30ab\u30c1\u30c3',volume:'\u30b4\u30b4\u30b4'}[k]
  }
  erupt(){
    if(this.c.still)return
    this.explosion=this.c.time
    this.district.erupt()
-   this.event=this.c.time;this.word='ドカン'
+   this.event=this.c.time;this.word='\u30c9\u30ab\u30f3'
  }
  step(dt){
    const c=this.c,targets=this.targets()
@@ -1459,7 +1459,7 @@ class Miniature extends HTMLElement{
      case 'trim':
        inputs[0].max=this.b-1;inputs[1].min=this.a+1
        inputs[0].value=this.a;inputs[1].value=this.b
-       this.output.innerHTML='0:'+String(this.a).padStart(2,'0')+' <small>–</small> 0:'+String(this.b).padStart(2,'0')+' &nbsp; <b>'+(this.b-this.a)+'s</b>';break
+       this.output.innerHTML='0:'+String(this.a).padStart(2,'0')+' <small>\u2013</small> 0:'+String(this.b).padStart(2,'0')+' &nbsp; <b>'+(this.b-this.a)+'s</b>';break
      case 'night':
        this.output.textContent=n?'On':'Off';q('.switch').setAttribute('aria-checked',String(!!n));break
      case 'rating':

@@ -78,8 +78,15 @@ ${process.env.DEV ? ';(window.__kaiju??={})[TAG]={asset,ART};\n' : ''}${c.files.
 `;
 }
 
+// Built files are plain ASCII: every other character is written as a \uXXXX escape
+// (the lettering keys its glyphs by katakana). A file that is all ASCII reads the
+// same whatever charset the host page declares; UTF-8 text in a page without
+// <meta charset="utf-8"> is decoded as windows-1252 and stops the script parsing.
+const ascii = (s) => s.replace(/[\u0080-￿]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+
 let stale = 0;
 const put = (rel, next) => {
+  next = ascii(next);
   const file = join(root, rel);
   let was = ''; try { was = readFileSync(file, 'utf8'); } catch {}
   if (next !== was) { stale++; if (!check) { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, next); } console.log(`${check ? 'stale' : 'wrote'} ${rel} (${Math.round(next.length / 1024)} KB)`); }
