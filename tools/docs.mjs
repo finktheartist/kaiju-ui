@@ -33,6 +33,10 @@ python3 -m http.server 8000     # from the repo folder
 
 \`?embed=1\` hides the heading and the hint.
 
+## Sound
+
+Interaction effects start with a gesture. Add the \`silent\` attribute to this control or set \`window.Kaiju.effectsMuted = true\` to mute effects across the page. Explicit media playback has separate controls. [SFX by elevenlabs.io](https://elevenlabs.io/). Embedded audio is excluded from MIT. See [sound credits](../SOUND-CREDITS.md).
+
 ## Use it
 
 \`${c.id}.js\` is the whole control: one file of about ${mb(c.id)} MB with its artwork inside it, and no dependencies.
@@ -75,6 +79,8 @@ ${[...c.limits, ...COMMON_LIMITS].map((l) => `- ${l}`).join('\n')}
   h1 { margin: 0; font: italic 400 40px/1 KaijuTall, Impact, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
   .sub { margin: 6px 0 0; color: var(--mute); }
   form { display: grid; justify-items: center; margin: 22px 0 0; padding: 18px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid #18171340; }
+  [data-effects] { border: 0; padding: 9px 13px; color: var(--paper); background: var(--ink); font: italic 400 17px/1 KaijuTall, Impact, sans-serif; text-transform: uppercase; cursor: pointer; }
+  [data-effects]:hover { background: var(--red); color: white; }
   .hint { margin: 14px 0 0; color: var(--mute); }
   .said { margin: 12px 0 0; min-height: 1.45em; font: 400 12px/1.45 KaijuWide, "Arial Black", sans-serif; text-transform: uppercase; letter-spacing: .06em; overflow-wrap: anywhere; }
   .said b { color: var(--red); font-weight: 400; }
@@ -92,9 +98,11 @@ ${[...c.limits, ...COMMON_LIMITS].map((l) => `- ${l}`).join('\n')}
   </form>
   <p class="said" aria-live="polite"></p>
   <p class="hint">${d.hint}</p>
+  <p class="hint"><button type="button" data-effects aria-pressed="true" aria-label="Interaction effects">Effects on</button> &nbsp; <a href="https://elevenlabs.io/">SFX by elevenlabs.io</a></p>
   <p class="hint back"><a href="../gallery/">All sixteen</a> · <a href="https://github.com/${REPO}/blob/main/${c.id}/README.md">Docs</a></p>
 </main>
 <script src="${c.id}.js"></script>
+<script src="../gallery/effects.js"></script>
 <script>
 // This page's own wiring. The control is all in ${c.id}.js.
 // ?embed=1 hides the heading, the hint and the readout.

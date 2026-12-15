@@ -22,6 +22,7 @@ class Control extends HTMLElement{
  constructor(){
    super()
    this.attachShadow({mode:'open'})
+   this.sfx=score(this)
    this.internals=this.attachInternals()
    this.kind=this.localName.slice(6)
    this.q=sel=>this.shadowRoot.querySelector(sel)
@@ -48,14 +49,14 @@ class Control extends HTMLElement{
    this.observer.observe(this)
    this.play()
  }
- disconnectedCallback(){this.pause();this.observer.disconnect()}
+ disconnectedCallback(){this.sfx.reset();this.pause();this.observer.disconnect()}
  get still(){return reduced.matches}
  get value(){
    if(this.kind==='radio')return this.radios.find(r=>r.checked)?.value||''
    if(this.kind==='drop')return this.file
    return this.input.value
  }
- formResetCallback(){
+ formResetCallback(){this.sfx.reset();
    this.last=-99;this.now=0;this.hot=this.active=this.over=false
    this.engaged=false;this.look=.5;this.pick=this.lastPick=-1
    if(this.kind==='radio'){
@@ -83,7 +84,9 @@ class Control extends HTMLElement{
    const q=this.q,input=this.input,k=this.kind
    for(const type of ['input','change'])this.shadowRoot.addEventListener(type,e=>e.stopPropagation())
    if(k==='radio'){
-     this.radios.forEach(el=>el.onchange=()=>this.change())
+     this.radios.forEach((el,i)=>el.onchange=()=>{
+       this.sfx.play(['flap','lamp','growl'][i]);this.change()
+     })
    }else if(k==='password'){
      input.onfocus=()=>{this.active=true;this.dirty=true}
      q('.hint').setAttribute('role','status')

@@ -1,5 +1,6 @@
 /* Kaiju UI Rating: <kaiju-rating>. A rating in paper lanterns.
-   One file, no dependencies. github.com/finktheartist/kaiju-ui (MIT)
+   One file, no dependencies. github.com/finktheartist/kaiju-ui (code MIT)
+   SFX by elevenlabs.io. Embedded audio excluded from MIT. See SOUND-CREDITS.md.
    Built by tools/build.mjs from core.js, src/ and art/rating/. Edit those, not this file. */
 (()=>{
 const TAG='kaiju-rating'
@@ -184,6 +185,98 @@ KaijuInk={set,burst,stamp}
 })()
 // For pages that load the core by itself.
 window.Kaiju??={ink:INK,paper:PAPER,red:RED,letter:KaijuInk.set,burst:KaijuInk.burst,stamp:KaijuInk.stamp}
+// Mute interaction effects across independently loaded controls. Play buttons
+// for the Scrubber's track and the Volume sample stay under the listener's control.
+if(!('effectsMuted' in window.Kaiju)){
+ let muted=false
+ Object.defineProperty(window.Kaiju,'effectsMuted',{
+   get(){return muted},
+   set(value){muted=!!value;if(muted)window.dispatchEvent(new Event('kaiju-effects-muted'))}
+ })
+}
+// ---- Interaction sound
+// One interactive AudioContext per page. The context and each scene's decoder
+// stay asleep until an actual gesture inside a control. Media playback (Play
+// and Play roar) is explicit and separate from incidental interaction effects.
+const room=window[Symbol.for('kaiju.ui.sound')]??=createRoom()
+function createRoom(){
+ const stops=new Set()
+ const hush=()=>{for(const stop of stops)stop()}
+ window.addEventListener('pagehide',hush)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()})
+ window.addEventListener('kaiju-effects-muted',hush)
+ return {stops}
+}
+function makeScore(marks,encoded){
+ // All instances of this tag share one small, gapless MP3 and one decode.
+ let buffer
+ function warm(){
+   try{
+     const ctx=room.ctx??=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
+     if(ctx.state!=='running')ctx.resume().catch(()=>{})
+     buffer??=ctx.decodeAudioData(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer)
+       .catch(()=>{buffer=null;return null})
+   }catch{} // A blocked audio device must never block a form or an animation.
+ }
+ return host=>{
+   const voices=new Map()
+   let armed=false
+   const audible=()=>host.isConnected&&!document.hidden&&!window.Kaiju.effectsMuted&&
+     !host.hasAttribute('silent')&&!host.matches(':disabled')
+   const activate=e=>{
+     if(!e.isTrusted||!audible())return
+     armed=true
+     warm()
+   }
+   for(const type of ['pointerdown','pointerup','keydown','click','input','change','drop'])
+     host.shadowRoot.addEventListener(type,activate,true)
+   function stop(group){
+     const v=voices.get(group)
+     if(!v)return
+     voices.delete(group)
+     if(v.node){
+       const t=room.ctx.currentTime
+       v.gain.gain.setTargetAtTime(0,t,.004)
+       v.node.stop(t+.022)
+     }
+     if(!voices.size)room.stops.delete(reset)
+   }
+   function reset(){
+     armed=false
+     for(const group of voices.keys())stop(group)
+   }
+   new MutationObserver(()=>{if(!audible())reset()}).observe(host,{attributes:true,attributeFilter:['silent','disabled']})
+   function play(name,{group='action',rate=1,level=1,gap=0}={}){
+     if(!armed||!audible()||!buffer||!marks[name])return
+     const ctx=room.ctx,now=performance.now()
+     if(now-voices.get(group)?.at<gap)return
+     stop(group)
+     const v={at:now}
+     voices.set(group,v);room.stops.add(reset)
+     const finish=()=>{
+       if(voices.get(group)===v)voices.delete(group)
+       if(!voices.size)room.stops.delete(reset)
+     }
+     buffer.then(audio=>{
+       // Cancel stale starts after a reset, superseding input, or a delayed unlock.
+       if(!audio||voices.get(group)!==v||!audible()||performance.now()-now>240||ctx.state!=='running')return finish()
+       const [offset,length]=marks[name]
+       const node=v.node=ctx.createBufferSource(),gain=v.gain=ctx.createGain()
+       node.buffer=audio;node.playbackRate.value=rate
+       gain.gain.value=level
+       node.connect(gain).connect(ctx.destination)
+       node.onended=finish
+       node.start(0,offset,length)
+     }).catch(finish)
+   }
+   return {play,stop,reset}
+ }
+}
+
+// Rating interaction mix. SFX by elevenlabs.io. See SOUND-CREDITS.md.
+const score = makeScore({"lamp":[0.05,0.53]},
+  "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UFhFKiVMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTg5RUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2jEV4PAUAIADYAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2jEVgPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2jEVgPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=")
+
 let KaijuEffects,KaijuProps,KaijuDistrict,KaijuStage,KaijuBattle,BlackoutStunts,EncoreArt,KaijuDelivery,KaijuCreature,kaijuAtlas,BlackoutProps,BlackoutDuels
 // ---- src/effects.js
 ;// A tiny effects unit. All coordinates are in the local miniature, independent
@@ -1283,6 +1376,7 @@ class Miniature extends HTMLElement{
    super()
    this.internals=this.attachInternals()
    this.attachShadow({mode:'open'})
+   this.sfx=score(this)
    this.kind=this.localName.slice(6)
    this.P={tempo:1,flames:1,scale:1,accent:'#dc301d'}
    this.now=0;this.time=0
@@ -1309,7 +1403,7 @@ class Miniature extends HTMLElement{
    this.visibility.observe(this)
    this.play()
  }
- disconnectedCallback(){this.visibility.disconnect();this.audio?.pause();this.pause()}
+ disconnectedCallback(){this.sfx.reset();this.visibility.disconnect();this.audio?.pause();this.pause()}
  get still(){return motion.matches}
  get value(){return this._value??defaults[this.kind]}
  set value(v){
@@ -1329,7 +1423,7 @@ class Miniature extends HTMLElement{
    }
    this.sync()
  }
- formResetCallback(){
+ formResetCallback(){this.sfx.reset();
    this.pull=0;this.drag=null;this.sentAt=-50;this.job=null;this.roaring=false
    if(this.audio){this.audio.pause();this.audio.currentTime=0}
    this.now=this.time=0
@@ -1380,6 +1474,13 @@ class Miniature extends HTMLElement{
    if(String(value)===prev)return
    this.value=value
    if(this.value===prev)return
+   switch(this.kind){
+     case 'night':this.sfx.play(this.n?'switch':'return');break
+     case 'takes':this.sfx.play(this.n>Number(prev)?'pickup':'return',{rate:.83+this.n*.066});break
+     case 'rating':this.sfx.play('lamp',{rate:[0,.75,.89,1,1.12,1.335][this.n]});break
+     case 'trim':this.sfx.play(this.a!==Number(prev.split(',')[0])?'pry':'return',{gap:76});break
+     case 'volume':if(!this.roaring&&this.n)this.sfx.play('tick',{gap:72,rate:.83+this.n*.005,level:this.n/100});break
+   }
    this.art.react(prev);this.paint()
    this.emit('input');if(done)this.emit('change')
  }
@@ -1436,7 +1537,7 @@ class Miniature extends HTMLElement{
      inputs[0].onchange=()=>this.emit('change')
      q('.listen').onclick=async()=>{
        if(this.roaring){this.audio.pause();this.roaring=false;this.sync();return}
-       const a=this.audio??=new Audio(path('../art/volume/roar.mp3'))
+       const a=this.audio??=new Audio(roarURL)
        a.onended=()=>{this.roaring=false;this.sync()}
        a.volume=this.n/100;a.currentTime=0
        try{await a.play();this.roaring=true;this.sync();this.art.react()}

@@ -61,7 +61,7 @@ These are the corrections that came up most.
 - **One sound word per hit,** in red, clear of anything the user reads.
 - **Contrast at thumbnail size.** Overhead and distant plates come out grey and flat. Raise their contrast and give every prop a contact shadow, or the scene is mud at 300 pixels.
 - **Words are the control's, not the scene's.** The label, the value and the buttons are real text in the two typefaces, outside the picture or on quiet paper.
-- **Sound is opt-in.** A control makes a sound only when a button that is obviously for sound is pressed.
+- **Sound follows the hand.** Keep idle scenes silent. Start interaction effects only with a gesture, respect `silent` and `window.Kaiju.effectsMuted`, and stop on reset or removal. Keep music and roar playback behind an explicit play button. Credit SFX by elevenlabs.io and keep the audio outside the code license.
 - **Original monsters only.** Design your own. Do not model, prompt for or name an existing film's creature, and do not use a film still or poster as a reference image.
 
 ## 5. Making the pictures

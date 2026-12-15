@@ -30,6 +30,7 @@ class Scene extends HTMLElement{
    super()
    this.internals=this.attachInternals()
    this.attachShadow({mode:'open'})
+   this.sfx=score(this)
    this.q=s=>this.shadowRoot.querySelector(s)
    this.kind=this.localName.split('-')[1]
    this.P={...config}
@@ -61,9 +62,9 @@ class Scene extends HTMLElement{
    }
    this.observer.observe(this)
  }
- disconnectedCallback(){this.pause();this.observer.disconnect();cancelAnimationFrame(this.queued);this.queued=null}
+ disconnectedCallback(){this.sfx.reset();this.pause();this.observer.disconnect();cancelAnimationFrame(this.queued);this.queued=null}
  get still(){return reduced.matches}
- formResetCallback(){
+ formResetCallback(){this.sfx.reset();
    this.now=0;this.dirty=true;this.reset();this.sync();this.paint()
  }
  emit(type){this.dispatchEvent(new Event(type,{bubbles:true,composed:true}))}

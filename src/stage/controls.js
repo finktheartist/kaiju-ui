@@ -27,6 +27,7 @@ class Miniature extends HTMLElement{
    super()
    this.internals=this.attachInternals()
    this.attachShadow({mode:'open'})
+   this.sfx=score(this)
    this.kind=this.localName.slice(6)
    this.P={tempo:1,flames:1,scale:1,accent:'#dc301d'}
    this.now=0;this.time=0
@@ -53,7 +54,7 @@ class Miniature extends HTMLElement{
    this.visibility.observe(this)
    this.play()
  }
- disconnectedCallback(){this.visibility.disconnect();this.audio?.pause();this.pause()}
+ disconnectedCallback(){this.sfx.reset();this.visibility.disconnect();this.audio?.pause();this.pause()}
  get still(){return motion.matches}
  get value(){return this._value??defaults[this.kind]}
  set value(v){
@@ -73,7 +74,7 @@ class Miniature extends HTMLElement{
    }
    this.sync()
  }
- formResetCallback(){
+ formResetCallback(){this.sfx.reset();
    this.pull=0;this.drag=null;this.sentAt=-50;this.job=null;this.roaring=false
    if(this.audio){this.audio.pause();this.audio.currentTime=0}
    this.now=this.time=0
@@ -124,6 +125,13 @@ class Miniature extends HTMLElement{
    if(String(value)===prev)return
    this.value=value
    if(this.value===prev)return
+   switch(this.kind){
+     case 'night':this.sfx.play(this.n?'switch':'return');break
+     case 'takes':this.sfx.play(this.n>Number(prev)?'pickup':'return',{rate:.83+this.n*.066});break
+     case 'rating':this.sfx.play('lamp',{rate:[0,.75,.89,1,1.12,1.335][this.n]});break
+     case 'trim':this.sfx.play(this.a!==Number(prev.split(',')[0])?'pry':'return',{gap:76});break
+     case 'volume':if(!this.roaring&&this.n)this.sfx.play('tick',{gap:72,rate:.83+this.n*.005,level:this.n/100});break
+   }
    this.art.react(prev);this.paint()
    this.emit('input');if(done)this.emit('change')
  }
@@ -180,7 +188,7 @@ class Miniature extends HTMLElement{
      inputs[0].onchange=()=>this.emit('change')
      q('.listen').onclick=async()=>{
        if(this.roaring){this.audio.pause();this.roaring=false;this.sync();return}
-       const a=this.audio??=new Audio(path('../art/volume/roar.mp3'))
+       const a=this.audio??=new Audio(roarURL)
        a.onended=()=>{this.roaring=false;this.sync()}
        a.volume=this.n/100;a.currentTime=0
        try{await a.play();this.roaring=true;this.sync();this.art.react()}

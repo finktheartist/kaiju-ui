@@ -2,7 +2,7 @@
 
 Sixteen ordinary UI controls, each staged as a scene from a monster movie shot on miniatures. The password field is a pair of blast doors with something behind them. The progress bar is a tower being climbed. The file drop is a toad with a road for a tongue. Under every scene is a real control, so they work with a keyboard and inside a form.
 
-Each one is a single file that defines a custom element, with its monster, scenery and sound inside it, so there is nothing else to fetch. No dependencies, no build step for you, MIT licensed.
+Each one is a single file that defines a custom element, with its monster, scenery and sound inside it, so there is nothing else to fetch. No dependencies, no build step for you. The code is MIT licensed. See [sound credits](SOUND-CREDITS.md) for the embedded audio.
 
 ![Kaiju UI: the password doors, the accordion, the tower and the toad](gallery/poster.jpg)
 
@@ -77,7 +77,7 @@ Each folder's README lists the attributes, properties and events. They all have 
 - **Size.** A control fills the width it is given, up to about 490 pixels (350 for the tall ones), and keeps its shape.
 - **Weight.** The files are between 0.8 and 2.2 MB because the pictures are inside them. Load only the ones a page uses, and add the script when the control is about to be shown. The gallery does this.
 - **How the files share.** Each file carries a small core (the palette, the two typefaces and the cut-paper lettering). The first one loaded sets `window.Kaiju` and the others reuse it.
-- **Sound.** Only Volume (a roar) and Scrubber (a short track) make sound, and only after you press their buttons.
+- **Sound.** Effects start with a gesture and follow the action. Set the `silent` attribute on an element, or set `window.Kaiju.effectsMuted = true` after loading a script to mute effects across the page. Volume’s roar and the Scrubber track use their own play buttons. The demo remembers your effects preference on this device.
 
 For agents, [llms.txt](llms.txt) lists every file and what it is. In the gallery each control has its install line and a "Copy a prompt" button; the prompt points a coding agent at the real file and tells it to wire it in, not redraw it.
 
@@ -103,6 +103,7 @@ Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/
 - `src/` is the source: the shared effects and miniature code, and one folder per family of controls. `art/` holds the plates at the size they ship. `node tools/build.mjs` stamps both into every control file and into the skill. `node tools/build.mjs --check` exits 1 if any file is out of date.
 - `tools/spec.mjs` says what each control is. `node tools/docs.mjs` writes every folder's `README.md` and `index.html`, `gallery/items.js`, `registry.json` and `llms.txt` from it, so edit the spec and not those files.
 - `node tools/test.mjs http://localhost:8000/` drives every control with real touch and key events at phone width, checks values, form data, reset, sideways scroll and reduced motion, and exits 1 on a failure. It needs Chrome or Chromium (`CHROME=...` if it is somewhere unusual).
+- `node tools/sound-test.mjs` uses Playwright with Chromium to check decoded effects, sync, cancellation, mute and teardown. Set `BASE` to test a hosted checkout.
 - `tools/art.sh RAWDIR` rebuilds `art/` from full-quality plates, which are not in the repo.
 
 ## Limits
@@ -117,6 +118,6 @@ Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE) for code. [SFX by elevenlabs.io](https://elevenlabs.io/). Embedded audio is excluded from MIT. Keep the credit with your implementation and see [sound credits](SOUND-CREDITS.md) for sources and usage.
 
-The monsters are original designs, modelled for this project; no film's or game's characters are used. The scenery, props and design studies were generated with OpenAI's GPT Image models for this project, and [making-of/prompts.md](making-of/prompts.md) has the prompts. The roar is a synthesised waveform, and the Scrubber's track is a sound effect generated with ElevenLabs. The typefaces are [Anton](https://fonts.google.com/specimen/Anton) by Vernon Adams and [Archivo Black](https://fonts.google.com/specimen/Archivo+Black) by Omnibus-Type, both under the SIL Open Font License; the licences are in `fonts/` and the faces are embedded in the core.
+The monsters are original designs, modelled for this project; no film's or game's characters are used. The scenery, props and design studies were generated with OpenAI's GPT Image models for this project, and [making-of/prompts.md](making-of/prompts.md) has the prompts. The typefaces are [Anton](https://fonts.google.com/specimen/Anton) by Vernon Adams and [Archivo Black](https://fonts.google.com/specimen/Archivo+Black) by Omnibus-Type, both under the SIL Open Font License; the licences are in `fonts/` and the faces are embedded in the core.

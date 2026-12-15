@@ -30,6 +30,7 @@ class Miniature extends HTMLElement{
    super()
    this.internals=this.attachInternals()
    this.attachShadow({mode:'open'})
+   this.sfx=score(this)
    this.kind=this.localName.slice(6)
    this.P={tempo:1,flames:1,scale:1,accent:'#dc301d'}
    this.now=0;this.time=0
@@ -56,7 +57,7 @@ class Miniature extends HTMLElement{
    this.visibility.observe(this)
    this.play()
  }
- disconnectedCallback(){this.visibility.disconnect();this.audio?.pause();this.pause()}
+ disconnectedCallback(){this.sfx.reset();this.visibility.disconnect();this.audio?.pause();this.pause()}
  get still(){return motion.matches}
  get value(){return this._value??defaults[this.kind]}
  set value(v){
@@ -77,7 +78,7 @@ class Miniature extends HTMLElement{
    }
    this.sync()
  }
- formResetCallback(){
+ formResetCallback(){this.sfx.reset();
    this.pull=0;this.drag=null;this.sentAt=-50;this.job=null;this.roaring=false
    if(this.audio){this.audio.pause();this.audio.currentTime=0}
    this.now=this.time=0
@@ -131,6 +132,7 @@ class Miniature extends HTMLElement{
    if(String(value)===prev)return
    this.value=value
    if(this.value===prev)return
+   this.soundState()
    this.art.react(prev);this.paint()
    this.emit('input');if(done)this.emit('change')
  }
@@ -245,9 +247,13 @@ class Miniature extends HTMLElement{
      this.sync()
    }else this.state('loading')
  }
+ soundState(){
+   this.sfx.play(({loading:'pickup',thinking:'tick',working:'flap',writing:'tick',done:'done'})[this.value]||'return',
+     {rate:this.value==='writing'?1.28:1})
+ }
  state(value){
    if(this.value===value)return
-   this._value=value;this.changedAt=this.time
+   this._value=value;this.changedAt=this.time;this.soundState()
    this.sync();this.art.react();this.emit('input');this.emit('change')
  }
  _advance(dt){

@@ -66,12 +66,13 @@
   <header>
     <h1>Kaiju UI</h1>
     <p class="lede">Sixteen ordinary controls, each staged as a scene from a monster movie shot on miniatures. The password field is a pair of blast doors with something behind them. The progress bar is a tower being climbed. Under every scene is a real control that works with a keyboard and a form.</p>
-    <p class="links"><a class="key" href="https://github.com/finktheartist/kaiju-ui">GitHub</a><a class="key out" href="../skills/kaiju-ui/SKILL.md">The skill</a><a class="key out" href="https://github.com/finktheartist/kaiju-ui/tree/main/making-of">How it was made</a></p>
+    <p class="links"><button class="key" type="button" data-effects aria-pressed="true" aria-label="Interaction effects">Effects on</button><a class="key" href="https://github.com/finktheartist/kaiju-ui">GitHub</a><a class="key out" href="../skills/kaiju-ui/SKILL.md">The skill</a><a class="key out" href="https://github.com/finktheartist/kaiju-ui/tree/main/making-of">How it was made</a></p>
   </header>
   <main class="grid" id="grid"></main>
-  <p class="note">Each control is one file with its artwork inside it, between 0.8 and 2.2 MB, so this page fetches a control only when you scroll to it. Volume and Scrubber make sound, and only after you press their buttons. Everything holds still for <code>prefers-reduced-motion</code>.</p>
+  <p class="note">Each control is one file with its artwork inside it, between 0.8 and 2.2 MB, so this page fetches a control only when you scroll to it. Effects follow your gestures. The roar and the Scrubber track have their own play buttons. <a href="https://elevenlabs.io/">SFX by elevenlabs.io</a>. Everything holds still for <code>prefers-reduced-motion</code>.</p>
 </div>
 <script src="../skills/kaiju-ui/core.js"></script>
+<script src="effects.js"></script>
 <script src="items.js"></script>
 <script>
 // The gallery: every control on one page, with its install line and a prompt that hands a coding agent the real file.

@@ -57,6 +57,8 @@ class Checklist extends Scene{
      input.onchange=()=>{
        const lot=this.lots[i]
        const wasHit=this.now-lot.at>=strike
+       lot.impact=input.checked&&!this.still
+       this.sfx.play(input.checked?(this.still?'collapse':'sweep'):'return',{group:'lot'+i,rate:.91+i*.055})
        lot.restore=!input.checked&&wasHit&&!this.still?this.now:-100
        lot.at=input.checked?(this.still?-100:this.now):Infinity
        this.focusLot=i;this.engaged=this.now
@@ -71,7 +73,7 @@ class Checklist extends Scene{
    this.checks.forEach((el,i)=>{
      el.checked=checked.includes(el.value)
      this.lots[i].at=el.checked?-100:Infinity
-     this.lots[i].restore=-100
+     this.lots[i].restore=-100;this.lots[i].impact=false
    })
  }
  sync(){
@@ -82,6 +84,12 @@ class Checklist extends Scene{
    this.dirty=true
  }
  tick(dt){
+   for(const [i,lot] of this.lots.entries()){
+     if(lot.impact&&this.now-lot.at>=strike){
+       lot.impact=false
+       this.sfx.play('collapse',{group:'lot'+i,rate:.91+i*.055,level:.76})
+     }
+   }
    const i=this.now-this.engaged<.72?this.focusLot:this.hover
    const d=this.still?1:1-exp(-dt*15)
    this.dx=mix(this.dx,i<0?.33*sin(this.now*1.9):i%2?1:-1,d)

@@ -1,5 +1,6 @@
 /* Kaiju UI Scrubber: <kaiju-scrub>. An audio scrubber whose playhead is an express train.
-   One file, no dependencies. github.com/finktheartist/kaiju-ui (MIT)
+   One file, no dependencies. github.com/finktheartist/kaiju-ui (code MIT)
+   SFX by elevenlabs.io. Embedded audio excluded from MIT. See SOUND-CREDITS.md.
    Built by tools/build.mjs from core.js, src/ and art/scrub/. Edit those, not this file. */
 (()=>{
 const TAG='kaiju-scrub'
@@ -202,6 +203,98 @@ KaijuInk={set,burst,stamp}
 })()
 // For pages that load the core by itself.
 window.Kaiju??={ink:INK,paper:PAPER,red:RED,letter:KaijuInk.set,burst:KaijuInk.burst,stamp:KaijuInk.stamp}
+// Mute interaction effects across independently loaded controls. Play buttons
+// for the Scrubber's track and the Volume sample stay under the listener's control.
+if(!('effectsMuted' in window.Kaiju)){
+ let muted=false
+ Object.defineProperty(window.Kaiju,'effectsMuted',{
+   get(){return muted},
+   set(value){muted=!!value;if(muted)window.dispatchEvent(new Event('kaiju-effects-muted'))}
+ })
+}
+// ---- Interaction sound
+// One interactive AudioContext per page. The context and each scene's decoder
+// stay asleep until an actual gesture inside a control. Media playback (Play
+// and Play roar) is explicit and separate from incidental interaction effects.
+const room=window[Symbol.for('kaiju.ui.sound')]??=createRoom()
+function createRoom(){
+ const stops=new Set()
+ const hush=()=>{for(const stop of stops)stop()}
+ window.addEventListener('pagehide',hush)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()})
+ window.addEventListener('kaiju-effects-muted',hush)
+ return {stops}
+}
+function makeScore(marks,encoded){
+ // All instances of this tag share one small, gapless MP3 and one decode.
+ let buffer
+ function warm(){
+   try{
+     const ctx=room.ctx??=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
+     if(ctx.state!=='running')ctx.resume().catch(()=>{})
+     buffer??=ctx.decodeAudioData(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer)
+       .catch(()=>{buffer=null;return null})
+   }catch{} // A blocked audio device must never block a form or an animation.
+ }
+ return host=>{
+   const voices=new Map()
+   let armed=false
+   const audible=()=>host.isConnected&&!document.hidden&&!window.Kaiju.effectsMuted&&
+     !host.hasAttribute('silent')&&!host.matches(':disabled')
+   const activate=e=>{
+     if(!e.isTrusted||!audible())return
+     armed=true
+     warm()
+   }
+   for(const type of ['pointerdown','pointerup','keydown','click','input','change','drop'])
+     host.shadowRoot.addEventListener(type,activate,true)
+   function stop(group){
+     const v=voices.get(group)
+     if(!v)return
+     voices.delete(group)
+     if(v.node){
+       const t=room.ctx.currentTime
+       v.gain.gain.setTargetAtTime(0,t,.004)
+       v.node.stop(t+.022)
+     }
+     if(!voices.size)room.stops.delete(reset)
+   }
+   function reset(){
+     armed=false
+     for(const group of voices.keys())stop(group)
+   }
+   new MutationObserver(()=>{if(!audible())reset()}).observe(host,{attributes:true,attributeFilter:['silent','disabled']})
+   function play(name,{group='action',rate=1,level=1,gap=0}={}){
+     if(!armed||!audible()||!buffer||!marks[name])return
+     const ctx=room.ctx,now=performance.now()
+     if(now-voices.get(group)?.at<gap)return
+     stop(group)
+     const v={at:now}
+     voices.set(group,v);room.stops.add(reset)
+     const finish=()=>{
+       if(voices.get(group)===v)voices.delete(group)
+       if(!voices.size)room.stops.delete(reset)
+     }
+     buffer.then(audio=>{
+       // Cancel stale starts after a reset, superseding input, or a delayed unlock.
+       if(!audio||voices.get(group)!==v||!audible()||performance.now()-now>240||ctx.state!=='running')return finish()
+       const [offset,length]=marks[name]
+       const node=v.node=ctx.createBufferSource(),gain=v.gain=ctx.createGain()
+       node.buffer=audio;node.playbackRate.value=rate
+       gain.gain.value=level
+       node.connect(gain).connect(ctx.destination)
+       node.onended=finish
+       node.start(0,offset,length)
+     }).catch(finish)
+   }
+   return {play,stop,reset}
+ }
+}
+
+// Scrub interaction mix. SFX by elevenlabs.io. See SOUND-CREDITS.md.
+const score = makeScore({"rail":[0.05,0.31]},
+  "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mdbinSypTJDiYNB/tAScFkgUQ04jjYNdALpn3CeYWGanm4rTHzTFL2tfWFL/+2jEoAAUSP0sTDDVAbmc5uiTDi7kpioSV2FmlO2aw06KmKAVtFBo1bmoMVM8zSl1U9yVpev+/igTBrrsvq/LkxqHmkstYC3i7nGgJOVgtm5POCWRyXmQKi21VtIzl5dCSQarSSTanUa3ITHkogmR9CJJZa/GsautWreCnZBSXIb3wpEdk//8l38gaAVACQPmneWSngaUBWgZcDVQyZG2Z3qNnLIXgbm5jEnraCico+DcNgJFcdddKyqo5EsiloSRqKIk/3re/jJK2wWhxPBGHkoEphGYtXpd1rvz6tJzUQikgu22Z9mGK023vrXPW4sV+Y7+/Si1/ZSVf+iv1UGfWw/G0RLLs13/xUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2jEwQOUkPj8DOGPifwaG0ycMHlVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2jEVgPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2jEVgPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+2jEVgPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=")
+
 let KaijuEffects,KaijuProps,KaijuDistrict,KaijuStage,KaijuBattle,BlackoutStunts,EncoreArt,KaijuDelivery,KaijuCreature,kaijuAtlas,BlackoutProps,BlackoutDuels
 // ---- src/effects.js
 ;// A tiny effects unit. All coordinates are in the local miniature, independent
@@ -886,6 +979,7 @@ class Part extends HTMLElement {
     super()
     this.internals=this.attachInternals?.()
     this.root=this.attachShadow({mode:'open'})
+   this.sfx=score(this)
     this.root.innerHTML='<style>'+sheet('parts.css')+'</style>'+content
     this.$=sel=>this.root.querySelector(sel)
     this.puppet=this.$('img')
@@ -923,14 +1017,14 @@ class Part extends HTMLElement {
     if(this.actor?.data)return
     if(this.puppet.src!==frame.src)this.puppet.src=frame.src
   }
-  formResetCallback(){this.reset();this.actor?.reset();if(this.actor)this.play()}
+  formResetCallback(){this.sfx.reset();this.reset();this.actor?.reset();if(this.actor)this.play()}
   formStateRestoreCallback(value){this.value=value}
   formDisabledCallback(disabled){
     this.toggleAttribute('inert',disabled)
     if(this.actor){this.actor.disabled=disabled;this.actor.reset();this.play()}
     this.root.querySelectorAll('button,input').forEach(el=>el.disabled=disabled)
   }
-  disconnectedCallback(){this.pause();this.actor?.disconnect()}
+  disconnectedCallback(){this.sfx.reset();this.pause();this.actor?.disconnect()}
   pause(){cancelAnimationFrame(this.raf);this.raf=0;this.last=0}
   play(){
     if(this.raf||!this.isConnected)return
@@ -997,7 +1091,13 @@ class Scrub extends Part{
     r.onchange=()=>this.emit('change')
   }
   async playAudio(){
-    if(!this.audio.hasAttribute('src'))this.audio.src=this.source
+    this.sfx.stop('action')
+    if(!this.audio.hasAttribute('src')){
+      // Preserve a seek made before the first play, even if the first animation
+      // frame sees readyState=HAVE_METADATA before loadedmetadata is delivered.
+      this.audio.src=this.source
+      this.audio.currentTime=this.value
+    }
     try{await this.audio.play()}catch(e){if(e.name!=='AbortError')this.emit('playbackerror')}
   }
   reset(){
@@ -1021,6 +1121,7 @@ class Scrub extends Part{
   }
   setValue(value,notify=false,seek=true){
     const v=clamp(Number(value)||0,0,this.seconds),p=v/this.seconds
+    if(notify&&v!==this.value&&this.audio.paused)this.sfx.play('rail',{rate:.91+p*.24,gap:112})
     if(seek&&Number.isFinite(this.audio.duration)&&Math.abs(this.audio.currentTime-v)>.009)this.audio.currentTime=v
     this.range.value=Math.round(1000*p)
     this.$('.rail').style.setProperty('--progress',(100*p).toFixed(3)+'%')
@@ -1111,7 +1212,7 @@ class Weather extends Part{
     this.buttons.forEach(b=>{
       b.onclick=()=>{if(this.value===b.value)this.actor?.fx?.choose(b.value)}
       b.oninput=e=>e.stopPropagation()
-      b.onchange=e=>{e.stopPropagation();this.setValue(b.value,true);this.emit('change')}
+      b.onchange=e=>{e.stopPropagation();this.sfx.play({clear:'lamp',cloud:'flap',storm:'thunder'}[b.value]);this.setValue(b.value,true);this.emit('change')}
     })
   }
   connectedCallback(){

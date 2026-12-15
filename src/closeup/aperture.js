@@ -58,6 +58,7 @@ class Ring extends Scene{
  select(i,notify=false,done=false){
    const index=clamp(i,0,stops.length-1)
    if(index===this.index)return
+   if(notify)this.sfx.play(index>this.index?'beam':'tick',{rate:1.12+index*.017,gap:76})
    this.index=index
    if(this.still)this.settle()
    this.sync()

@@ -200,6 +200,7 @@ unit.flight=(Miniature,lettering,asset)=>class Flight extends Miniature{
  }
  formDisabledCallback(disabled){this.control.disabled=disabled;if(disabled)this.cancel()}
  formResetCallback(){
+   this.sfx.reset()
    this.now=this.time=this.armed=0
    this.held=null;this.sent=false;this.sentAt=this.released=-90
    this.distance=this.progress=0
@@ -208,12 +209,14 @@ unit.flight=(Miniature,lettering,asset)=>class Flight extends Miniature{
  }
  begin(id){
    if(!this.loaded||this.sent||this.held!=null||this.control.disabled)return false
+   this.sfx.play('jet')
    this.held=id;this.progress=0;this.armed=0;this.notice.textContent=''
    this.sync();return true
  }
  cancel(){
    this.armed=0
    if(this.held!=null&&!this.sent){
+     this.sfx.play('return')
      this.progress=0;this.released=this.now
      this.notice.textContent='Cancelled'
    }
@@ -222,6 +225,7 @@ unit.flight=(Miniature,lettering,asset)=>class Flight extends Miniature{
  }
  send(){
    if(this.sent)return
+   this.sfx.play('sweep');this.impactPending=true
    this.sent=true;this.sentAt=this.now;this.held=null;this.armed=0
    this.distance=this.progress=1
    this.value=1
@@ -247,6 +251,10 @@ unit.flight=(Miniature,lettering,asset)=>class Flight extends Miniature{
  _advance(dt){
    this.now+=dt;this.time+=dt
    if(this.sent){
+     if(this.impactPending&&this.now-this.sentAt>=.35){
+       this.impactPending=false
+       if(this.now-this.sentAt<.65)this.sfx.play('blast')
+     }
      if(this.now-this.sentAt>2.57){
        this.sent=false;this.progress=this.distance=0;this.value=0
      }

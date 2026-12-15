@@ -168,3 +168,12 @@ KaijuInk={set,burst,stamp}
 })()
 // For pages that load the core by itself.
 window.Kaiju??={ink:INK,paper:PAPER,red:RED,letter:KaijuInk.set,burst:KaijuInk.burst,stamp:KaijuInk.stamp}
+// Mute interaction effects across independently loaded controls. Play buttons
+// for the Scrubber's track and the Volume sample stay under the listener's control.
+if(!('effectsMuted' in window.Kaiju)){
+ let muted=false
+ Object.defineProperty(window.Kaiju,'effectsMuted',{
+   get(){return muted},
+   set(value){muted=!!value;if(muted)window.dispatchEvent(new Event('kaiju-effects-muted'))}
+ })
+}

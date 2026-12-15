@@ -51,11 +51,12 @@ try { SPEC = (await import('./spec.mjs')).SPEC || []; } catch {}
 
 export function bundle(name) {
   const c = CONTROLS[name], dir = join(root, ARTDIR, name);
-  const art = existsSync(dir) ? walk(dir).filter((f) => TYPES[extname(f)]) : [];
+  const art = existsSync(dir) ? walk(dir).filter((f) => TYPES[extname(f)] && !(name === 'volume' && f === 'roar.mp3')) : [];
   const spec = SPEC.find((s) => s.id === name);
   const head = spec ? `Kaiju UI ${spec.name}: <${spec.tag}>. ${spec.sub}` : `Kaiju UI: <kaiju-${name}>`;
   return `/* ${head}
-   One file, no dependencies. github.com/finktheartist/kaiju-ui (MIT)
+   One file, no dependencies. github.com/finktheartist/kaiju-ui (code MIT)
+   SFX by elevenlabs.io. Embedded audio excluded from MIT. See SOUND-CREDITS.md.
    Built by tools/build.mjs from core.js, src/ and art/${name}/. Edit those, not this file. */
 (()=>{
 const TAG='kaiju-${name}'
@@ -68,6 +69,9 @@ ${Object.entries(c.css).map(([k, f]) => ` '${k}':${JSON.stringify(text(f) + (nam
 }
 // ---- core.js
 ${core}
+// ---- Interaction sound
+${text('src/sound.js')}
+${text('src/sound/' + name + '.js')}
 let ${KIT}
 ${process.env.DEV ? ';(window.__kaiju??={})[TAG]={asset,ART};\n' : ''}${c.files.map((f) => `// ---- ${f}\n;${text(f).trim()}`).join('\n')}
 })()

@@ -20,6 +20,7 @@ class Vault extends Scene{
    this.input.onchange=()=>this.emit('change')
    this.toggle.onpointerdown=e=>e.preventDefault()
    this.toggle.onclick=()=>{
+     this.sfx.play('tick',{group:'key'})
      const open=this.input.type==='password'
      const {selectionStart:a,selectionEnd:b}=this.input
      this.input.type=open?'text':'password'
@@ -158,7 +159,7 @@ class Siege extends Vault{
    this.gap=this.target=132
    this.depth=this.far=0
    this.shots=[];this.due=null;this.salvo=0;this.side=1
-   this.fired=this.struck=this.shut=this.sealed=-40
+   this.fired=this.struck=this.shut=this.sealed=-40;this.strong=false
  }
  sync(){
    this.internals.setFormValue(null)
@@ -172,6 +173,13 @@ class Siege extends Vault{
      far:!n?0:score>=1?1:.18+.72*score,
      stop:score>=1?3:0
    }
+   // Only the strength transition and mechanical movement have a voice.
+   // Background volleys never play sounds. No key or field contents enter the mix.
+   if(this.strong!==!!plan.stop){
+     this.strong=!!plan.stop
+     this.sfx.stop('bolt')
+     this.sfx.play(this.strong?(this.still?'lock':'slide'):'unlock')
+   }else if(!this.strong&&n)this.sfx.play('tick',{group:'key',gap:85,level:.68})
    if(this.still||plan.far<=this.far){
      // Backspace takes effect at once. The creature pushes its way out.
      Object.assign(this,plan);this.due=null
@@ -212,8 +220,13 @@ class Siege extends Vault{
    }
    const closed=this.stop===3&&this.gap<=.01
    if(!closed)this.sealed=-40
-   else if(this.sealed<0)this.sealed=this.now
+   else if(this.sealed<0){this.sealed=this.now;this.sfx.play('door')}
+   const before=this.bolts
    this.bolts=closed?clamp((this.now-this.sealed)*4.6,0,3):max(0,this.bolts-dt*9)
+   if(closed)for(let k=0;k<3;k++){
+     if(before<k+.62&&this.bolts>=k+.62)this.sfx.play('lock',{group:'bolt',rate:.96+.05*k})
+   }
+
    const follow=clamp(.14+(this.input.selectionStart||0)*.064)
    const gaze=this.now-this.flash<.7?.9:this.now-this.typed<1.1?follow:this.lookAt??.48+.25*sin(this.now*2)
    this.aim=mix(this.aim,gaze,1-exp(-dt*11))

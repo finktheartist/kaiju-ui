@@ -22,6 +22,7 @@ class Part extends HTMLElement {
     super()
     this.internals=this.attachInternals?.()
     this.root=this.attachShadow({mode:'open'})
+   this.sfx=score(this)
     this.root.innerHTML='<style>'+sheet('parts.css')+'</style>'+content
     this.$=sel=>this.root.querySelector(sel)
     this.puppet=this.$('img')
@@ -59,14 +60,14 @@ class Part extends HTMLElement {
     if(this.actor?.data)return
     if(this.puppet.src!==frame.src)this.puppet.src=frame.src
   }
-  formResetCallback(){this.reset();this.actor?.reset();if(this.actor)this.play()}
+  formResetCallback(){this.sfx.reset();this.reset();this.actor?.reset();if(this.actor)this.play()}
   formStateRestoreCallback(value){this.value=value}
   formDisabledCallback(disabled){
     this.toggleAttribute('inert',disabled)
     if(this.actor){this.actor.disabled=disabled;this.actor.reset();this.play()}
     this.root.querySelectorAll('button,input').forEach(el=>el.disabled=disabled)
   }
-  disconnectedCallback(){this.pause();this.actor?.disconnect()}
+  disconnectedCallback(){this.sfx.reset();this.pause();this.actor?.disconnect()}
   pause(){cancelAnimationFrame(this.raf);this.raf=0;this.last=0}
   play(){
     if(this.raf||!this.isConnected)return
@@ -133,7 +134,13 @@ class Scrub extends Part{
     r.onchange=()=>this.emit('change')
   }
   async playAudio(){
-    if(!this.audio.hasAttribute('src'))this.audio.src=this.source
+    this.sfx.stop('action')
+    if(!this.audio.hasAttribute('src')){
+      // Preserve a seek made before the first play, even if the first animation
+      // frame sees readyState=HAVE_METADATA before loadedmetadata is delivered.
+      this.audio.src=this.source
+      this.audio.currentTime=this.value
+    }
     try{await this.audio.play()}catch(e){if(e.name!=='AbortError')this.emit('playbackerror')}
   }
   reset(){
@@ -157,6 +164,7 @@ class Scrub extends Part{
   }
   setValue(value,notify=false,seek=true){
     const v=clamp(Number(value)||0,0,this.seconds),p=v/this.seconds
+    if(notify&&v!==this.value&&this.audio.paused)this.sfx.play('rail',{rate:.91+p*.24,gap:112})
     if(seek&&Number.isFinite(this.audio.duration)&&Math.abs(this.audio.currentTime-v)>.009)this.audio.currentTime=v
     this.range.value=Math.round(1000*p)
     this.$('.rail').style.setProperty('--progress',(100*p).toFixed(3)+'%')
@@ -247,7 +255,7 @@ class Weather extends Part{
     this.buttons.forEach(b=>{
       b.onclick=()=>{if(this.value===b.value)this.actor?.fx?.choose(b.value)}
       b.oninput=e=>e.stopPropagation()
-      b.onchange=e=>{e.stopPropagation();this.setValue(b.value,true);this.emit('change')}
+      b.onchange=e=>{e.stopPropagation();this.sfx.play({clear:'lamp',cloud:'flap',storm:'thunder'}[b.value]);this.setValue(b.value,true);this.emit('change')}
     })
   }
   connectedCallback(){

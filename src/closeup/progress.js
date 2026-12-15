@@ -9,6 +9,7 @@ class Progress extends Scene{
    this.button.onclick=()=>{
      if(this.p>=100)this.p=0
      this.running=!this.running
+     this.sfx.play(this.running?'pickup':'return')
      this.sync();this.paint()
    }
    // The whole tower is a touch target. Arrow keys, Home and End use
@@ -31,14 +32,21 @@ class Progress extends Scene{
    this.input.oninput=()=>this.commit(+this.input.value)
  }
  get value(){return String(floor(this.p))}
- set value(v){this.commit(v)}
+ set value(v){this.commit(v,false)}
  reset(){
    this.running=false;this.pointer=null
    this.initial=clamp(Number(this.getAttribute('value'))||0,0,100)
    this.p=this.initial;this.finish=-100;this.elapsed=0
  }
- commit(value){
+ soundStep(p){
+   if(p===this.p)return
+   if(p>=100)this.sfx.play('blast')
+   else if(this.running&&floor(p/25)>floor(this.p/25))this.sfx.play('collapse',{level:.56,rate:1.36-p*.003})
+   else if(!this.running)this.sfx.play('tick',{rate:.83+p*.004,gap:85})
+ }
+ commit(value,user=true){
    const p=clamp(Number(value)||0,0,100)
+   if(user){this.running=false;this.soundStep(p)}
    if(p===100&&this.p<100)this.finish=this.now
    this.p=p;this.running=false;this.change()
  }
@@ -56,7 +64,8 @@ class Progress extends Scene{
    if(!this.running)return
    this.elapsed+=dt
    const old=this.value
-   this.p=min(100,this.p+dt*12.5)
+   const p=min(100,this.p+dt*12.5)
+   this.soundStep(p);this.p=p
    if(this.p>=100){
      this.running=false;this.finish=this.now;this.change();this.emit('complete')
    }else if(old!==this.value){this.sync();this.emit('input')}

@@ -70,7 +70,7 @@
       "name": "drop",
       "type": "registry:file",
       "title": "Kaiju UI File drop",
-      "description": "A red car carries your file. Drag it from the right and a giant toad sticks out its tongue. Let go on the tongue to attach the file, or press the car to play the whole bite. One file of about 1.0 MB with its artwork inside it, no dependencies, defines <kaiju-drop>.",
+      "description": "A red car carries your file. Drag it from the right and a giant toad sticks out its tongue. Let go on the tongue to attach the file, or press the car to play the whole bite. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-drop>.",
       "author": "Justin Finkelman <https://github.com/finktheartist>",
       "categories": [
         "file",
@@ -132,7 +132,7 @@
       "name": "send",
       "type": "registry:file",
       "title": "Kaiju UI Send",
-      "description": "A hold-to-confirm button. You are in a cockpit over the city with a monster ahead in front of a red sun. Hold and you fly at it; let go early and you pull away. A full hold sends. One file of about 1.6 MB with its artwork inside it, no dependencies, defines <kaiju-send>.",
+      "description": "A hold-to-confirm button. You are in a cockpit over the city with a monster ahead in front of a red sun. Hold and you fly at it; let go early and you pull away. A full hold sends. One file of about 1.7 MB with its artwork inside it, no dependencies, defines <kaiju-send>.",
       "author": "Justin Finkelman <https://github.com/finktheartist>",
       "categories": [
         "button",
@@ -153,7 +153,7 @@
       "name": "agent",
       "type": "registry:file",
       "title": "Kaiju UI Agent",
-      "description": "A status display for an AI agent with eight states (idle, loading, thinking, working, writing, paused, done, error). A giant one-eyed cicada over a town acts each one out. One file of about 2.1 MB with its artwork inside it, no dependencies, defines <kaiju-agent>.",
+      "description": "A status display for an AI agent with eight states (idle, loading, thinking, working, writing, paused, done, error). A giant one-eyed cicada over a town acts each one out. One file of about 2.2 MB with its artwork inside it, no dependencies, defines <kaiju-agent>.",
       "author": "Justin Finkelman <https://github.com/finktheartist>",
       "categories": [
         "status",

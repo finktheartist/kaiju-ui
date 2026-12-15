@@ -151,7 +151,7 @@ export const SPEC = [
     use: '<script src="volume.js"></script>\n<kaiju-volume value="62"></kaiju-volume>',
     js: "const el = document.querySelector('kaiju-volume');\nel.addEventListener('input', () => player.volume = el.value / 100);\nel.value = 20;",
     attrs: [['`value`', 'where it starts, 0 to 100', '62'], ['`name`', 'sent with its form', '']],
-    notes: ['**A real `<input type="range">`** labelled "Volume": arrow keys, Home and End.', '**It makes a sound,** but only when the round button is pressed: one recorded roar, played at the volume the slider is set to.'],
+    notes: ['**A real `<input type="range">`** labelled "Volume": arrow keys, Home and End.', '**Listen** plays a layered roar at the selected volume. The slider ticks softly when the roar is stopped.'],
     happens: [['slide up', 'the mouth opens wider, more roar lines fly out and the street shakes harder'], ['slide to 0', 'the mouth shuts'], ['the round button', 'plays the roar']],
     limits: [],
   },

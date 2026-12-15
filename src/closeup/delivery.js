@@ -18,7 +18,7 @@ class Delivery{
    c.input.onchange=()=>{if(c.input.files.length)this.stage(c.input.files)}
    this.browse=c.q('.browse')
    this.browse.onclick=()=>c.input.click()
-   c.q('.remove').onclick=()=>{this.clear();this.browse.focus({preventScroll:true})}
+   c.q('.remove').onclick=()=>{this.clear();c.sfx.play('return');this.browse.focus({preventScroll:true})}
    haul.onpointerdown=e=>{
      this.ignoreClick=false
      if(!e.isPrimary||e.button!==0||this.busy||(this.done&&this.file))return
@@ -38,7 +38,7 @@ class Delivery{
      if(!moved)return
      this.ignoreClick=true
      if(this.follow(e))this.feed(false)
-     else this.park()
+     else {this.park();c.sfx.play('return')}
    }
    haul.onpointercancel=haul.onlostpointercapture=e=>{
      if(this.drag?.id===e.pointerId){this.ignoreClick=true;this.park()}
@@ -66,6 +66,7 @@ class Delivery{
  }
  clear(quiet=false){
    const c=this.c,changed=!!c.file
+   c.sfx.stop('action')
    this.request?.abort()
    this.request=this.read=this.pending=null
    this.done=this.busy=this.failed=false
@@ -86,6 +87,7 @@ class Delivery{
    this.clear()
    this.file=file
    this.display()
+   this.c.sfx.play('pickup')
    this.status('Ready. Drag '+file.name+' to the mouth or press the car.')
    return true
  }

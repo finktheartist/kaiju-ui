@@ -41,6 +41,7 @@ class Accordion extends Scene{
    this.layout()
  }
  select(i){
+   this.sfx.play(i<0?'return':['pry','growl','flap'][i])
    this.index=i;this.last=this.now
    this.rows.forEach(row=>row.from=row.q)
    this.tick(0);this.change()

@@ -25,6 +25,7 @@ class Tow extends KaijuDelivery.Delivery{
    this.haul.onpointerdown=e=>{
      down(e)
      if(!this.drag)return
+     c.sfx.play('pickup')
      const [x,y]=this.point(e)
      this.grip=[this.at[0]-x,this.at[1]-y]
      this.glide=null
@@ -97,6 +98,8 @@ class Tow extends KaijuDelivery.Delivery{
    this.show(true)
    this.done=this.failed=false
    this.busy=true
+   this.chewed=false;this.slurped=false
+   if(!c.still)c.sfx.play(auto?'roll':'pickup')
    this.travel=c.still?0:auto?.78:.14
    this.auto=auto
    this.began=c.now
@@ -116,6 +119,9 @@ class Tow extends KaijuDelivery.Delivery{
      this.move(mix(this.from[0],sx,f),mix(this.from[1],sy,f)-(this.auto?24:7)*sin(PI*f),-.066*f,mix(1,SIZE,f))
      return
    }
+   // Use the same local clock as the tongue and jaw, including interrupted drags.
+   if(!this.slurped&&!c.still&&age>=.13){this.slurped=true;c.sfx.play('slurp')}
+   if(!this.chewed&&(c.still||age>=.47)){this.chewed=true;c.sfx.play('bite')}
    if(this.pending===null){
      this.pending='waiting'
      this.show(false)

@@ -13,6 +13,10 @@ python3 -m http.server 8000     # from the repo folder
 
 `?embed=1` hides the heading and the hint.
 
+## Sound
+
+Interaction effects start with a gesture. Add the `silent` attribute to this control or set `window.Kaiju.effectsMuted = true` to mute effects across the page. Explicit media playback has separate controls. [SFX by elevenlabs.io](https://elevenlabs.io/). Embedded audio is excluded from MIT. See [sound credits](../SOUND-CREDITS.md).
+
 ## Use it
 
 `weather.js` is the whole control: one file of about 2.1 MB with its artwork inside it, and no dependencies.

@@ -60,7 +60,7 @@ const ITEMS = [
   "hint": "Drag the car onto the tongue or press it. Browse loads a file that stays on this page.",
   "shape": 0.667,
   "narrow": false,
-  "mb": "1.0",
+  "mb": "1.3",
   "wire": [
    "Use <kaiju-drop></kaiju-drop>. After a file has been fed, el.value is the File. Nothing is uploaded: the file stays in the page.",
    "Nothing is uploaded. The element never sends the file anywhere. It hands you a File in el.value and what happens next is your code.",
@@ -108,7 +108,7 @@ const ITEMS = [
   "hint": "Hold the button, or the scene. Let go early to cancel.",
   "shape": 0.674,
   "narrow": false,
-  "mb": "1.6",
+  "mb": "1.7",
   "wire": [
    "Use <kaiju-send></kaiju-send>. Hold for about 1.7 s to confirm; it then fires a send event once. Releasing early cancels and fires nothing.",
    "It is a real <button>. Holding Space or Enter works the same as holding the pointer.",
@@ -126,7 +126,7 @@ const ITEMS = [
   "hint": "Press Run for a pretend run, or choose a state from the menu to hold it.",
   "shape": 0.579,
   "narrow": false,
-  "mb": "2.1",
+  "mb": "2.2",
   "wire": [
    "Use <kaiju-agent value=\"idle\"></kaiju-agent>. Set el.value to idle, loading, thinking, working, writing, paused, done or error as your agent changes state.",
    "The state menu is a real <select> labelled \"Agent state\", and the current state is also in an <output>.",
@@ -146,7 +146,7 @@ const ITEMS = [
   "wire": [
    "Use <kaiju-volume value=\"62\"></kaiju-volume>. Read el.value (0 to 100); it fires input and change. Works in forms with a name.",
    "A real <input type=\"range\"> labelled \"Volume\": arrow keys, Home and End.",
-   "It makes a sound, but only when the round button is pressed: one recorded roar, played at the volume the slider is set to."
+   "Listen plays a layered roar at the selected volume. The slider ticks softly when the roar is stopped."
   ]
  },
  {

@@ -13,6 +13,10 @@ python3 -m http.server 8000     # from the repo folder
 
 `?embed=1` hides the heading and the hint.
 
+## Sound
+
+Interaction effects start with a gesture. Add the `silent` attribute to this control or set `window.Kaiju.effectsMuted = true` to mute effects across the page. Explicit media playback has separate controls. [SFX by elevenlabs.io](https://elevenlabs.io/). Embedded audio is excluded from MIT. See [sound credits](../SOUND-CREDITS.md).
+
 ## Use it
 
 `volume.js` is the whole control: one file of about 1.3 MB with its artwork inside it, and no dependencies.
@@ -34,7 +38,7 @@ el.value = 20;
 | `name` | sent with its form |  |
 
 - **A real `<input type="range">`** labelled "Volume": arrow keys, Home and End.
-- **It makes a sound,** but only when the round button is pressed: one recorded roar, played at the volume the slider is set to.
+- **Listen** plays a layered roar at the selected volume. The slider ticks softly when the roar is stopped.
 - **Size.** It fills the width it is given, up to about 490 pixels, and keeps its shape.
 
 ## What happens
