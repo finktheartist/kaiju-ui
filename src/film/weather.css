@@ -1,0 +1,195 @@
+:host{--ink:var(--kaiju-ink,#181714);--red:var(--kaiju-red,#d92d1e);--paper:var(--kaiju-paper,#f5f1e7);--faint:color-mix(in srgb,var(--ink) 24%,transparent);--scale:var(--puppet,1);display:inline-block;vertical-align:middle;color:var(--ink);font:600 14px/1.1 Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+:host([inert]){opacity:.5}
+*{box-sizing:border-box}
+img{display:block;position:absolute;pointer-events:none}
+button,input{margin:0;padding:0;cursor:pointer;accent-color:var(--red)}
+button{display:grid;place-items:center;color:inherit;background:none;border:0;touch-action:manipulation}
+button:focus-visible,.dial:focus-visible,label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:4px}
+svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:active{transform:scale(.95)}
+:host(kaiju-scrub){container-type:inline-size;width:min(100%,490px);min-width:230px}
+.transport{display:flex;gap:clamp(12px,5cqw,24px);align-items:center;height:106px;padding-top:12px;width:100%}
+.go{width:50px;height:50px;border-radius:50%;color:var(--paper);background:var(--ink);flex:none;box-shadow:inset 0 2px 3px #fff2,0 2px 2px #0002}
+.go svg{fill:currentColor;stroke:none;width:22px}
+.go .pause,.running .start{display:none}.running .pause{display:block}
+.sound{position:relative;flex:1;height:105px}
+.rail{position:absolute;inset:0 7px;pointer-events:none}
+.rail svg{width:100%;height:calc(40px * var(--wave,1));stroke:var(--ink);opacity:.46;stroke-width:2.65;position:absolute;top:50%;transform:translateY(-50%)}
+.rail .heard{stroke:var(--red);opacity:1;clip-path:inset(0 calc(100% - var(--progress)) 0 0)}
+.head{position:absolute;height:0;width:0;top:50%;left:var(--progress)}
+.head img{width:calc(clamp(88px,25cqw,117px)*var(--scale));transform:translate(calc(-50% + var(--lean)),-77%);filter:drop-shadow(0 1px .65px var(--paper)) drop-shadow(0 3px 2px #0002)}
+.head i{position:absolute;top:-12px;left:-1.5px;width:3px;height:38px;background:var(--red);box-shadow:0 0 0 1px var(--paper)}
+.head i:before{content:'';position:absolute;width:8px;height:8px;left:-2.5px;bottom:-4px;background:var(--red);border-radius:50%}
+.sound input{appearance:none;background:transparent;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.sound input:focus{outline:0}
+.sound:has(input:focus-visible) .head i:before{outline:2px solid var(--red);outline-offset:3px}
+.sound input:active{cursor:grabbing}
+.sound input::-webkit-slider-thumb{appearance:none;width:14px;height:76px;background:transparent}
+.sound input::-moz-range-thumb{width:14px;height:76px;border:0;background:transparent}
+.sound input::-moz-range-track{background:transparent}
+.time{display:grid;gap:6px;text-align:right;min-width:44px;font:700 17px/1 ui-monospace,monospace;letter-spacing:-.06em}
+.time small{font-size:13px;opacity:.52}
+@container(max-width:345px){.go{width:42px;height:42px}.transport{gap:13px}.time{font-size:14px;min-width:36px}.time small{font-size:11px}}
+:host(kaiju-aperture){width:min(100%,326px);container-type:inline-size}
+.exposure{display:flex;gap:8cqw;align-items:center}
+.dial{position:relative;cursor:grab;touch-action:none;width:54cqw;aspect-ratio:1;flex:none;border-radius:50%}
+.dial:active{cursor:grabbing}
+.dial img{width:calc(114% * var(--scale));left:50%;top:50%;transform:translate(-50%,-40%);filter:drop-shadow(0 2px 1px #0003)}
+.dial svg{width:100%;height:100%;stroke-width:2}
+.dial .pointer{fill:var(--red);stroke:var(--paper);stroke-width:1.5}
+.readout{display:grid;gap:6px}
+.readout>span{font:700 11px/1.3 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.readout output{font:600 clamp(27px,11.5cqw,39px)/1.1 Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.keys{display:flex;gap:8px;margin-top:5px}
+.keys button{width:42px;height:40px;background:transparent;border:1.7px solid var(--ink);border-radius:24px}
+.keys svg{width:18px;stroke-width:2.5}
+.keys button:active{background:var(--ink);color:var(--paper)}
+:host(kaiju-weather){width:min(100%,348px);container-type:inline-size}
+.perch{padding-top:clamp(65px,26cqw,91px)}
+.bank{display:flex;position:relative;isolation:isolate;padding:4px;border-radius:14px;border:2px solid var(--ink)}
+.bank label{display:block;position:relative;flex:1;border-radius:8px;cursor:pointer}
+.bank input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.bank span{pointer-events:none;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;font:700 14px/1 Arial,sans-serif;letter-spacing:-.02em}
+.bank svg{width:21px}
+.bank input:checked+span{background:var(--ink);color:var(--paper);border-radius:9px}
+.selected{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);pointer-events:none}
+.selected img{left:50%;width:calc(145% * var(--scale));bottom:calc(100% - 18px);transform:translate(-50%,var(--hop,0));filter:drop-shadow(0 2px 1px #0002)}
+.bank input:checked+span:before{content:'';position:absolute;z-index:1;top:-1px;height:4px;width:17%;background:var(--red);left:41.5%;border-radius:5px}
+@container(max-width:310px){.bank span{font-size:12px;gap:4px}.bank svg{width:18px}.keys button{width:36px;height:36px}}
+@media(hover:hover){.go:hover,.keys button:hover{background:var(--red);color:var(--paper);border-color:var(--red)}.bank label:hover input:not(:checked)+span{color:var(--red)}}
+
+/* Scene layers attach to the control's own geometry. The unadorned variant
+   uses the same input, puppet and event handlers. */
+.corridor,.sky{display:none}
+.optic{display:contents}
+:host([scenery]){--air:var(--atmosphere,1)}
+:host([scenery]) .transport{--strip:clamp(74px,20cqw,101px);height:calc(var(--strip) + 64px);padding:0;align-items:flex-end}
+:host([scenery]) :is(.time,.go){margin-bottom:7px}
+:host([scenery]) .time{margin-bottom:14px}
+:host([scenery]) .sound{height:100%}
+:host([scenery]) .rail:before,:host([scenery]) .rail:after{content:'';position:absolute;left:0;width:100%;background-size:100% 100%;background-repeat:no-repeat}
+:host([scenery]) .rail:before{top:0;height:var(--strip);background-image:url(../art/crossing/viaduct.webp);opacity:var(--air)}
+:host([scenery]) .rail:after{top:calc(var(--strip) - 1px);height:11px;background-image:url(../art/crossing/bridge.webp)}
+:host([scenery]) .rail svg{top:calc(100% - 30px);height:calc(33px * var(--wave,1))}
+:host([scenery]) .head{top:calc(100% - 30px)}
+:host([scenery]) .head img{width:calc(var(--strip)*1.52*var(--scale));transform:translate(calc(-50% + var(--lean)),-121%);filter:drop-shadow(0 0 1px #fff8)}
+:host([scenery]) .head i{z-index:3;top:-40px;height:61px;width:2px;left:-1px;box-shadow:0 0 0 .8px var(--paper)}
+:host([scenery]) .head i:before{left:-3px}
+:host([scenery]) .corridor{display:block;position:absolute;top:0;left:0;width:100%;height:var(--strip);overflow:hidden;z-index:2}
+:host([scenery]) .corridor i{display:block;position:absolute;bottom:-3px;height:calc(var(--strip)*.46);aspect-ratio:2156/421;filter:drop-shadow(0 1px 1px #23160966);left:var(--progress);transform:translateX(-97.94%);background:url(../art/crossing/commuter.webp) center/contain no-repeat}
+:host([scenery]) .corridor i:after{content:'';position:absolute;left:97.94%;top:66%;width:5px;height:5px;border-radius:50%;background:#fffef5;transform:translate(-50%,-50%);box-shadow:0 0 4px #fff,0 0 9px #fffa}
+:host([scenery]) .optic{position:absolute;display:block;inset:12.2%;border-radius:50%;overflow:hidden;background:#10100f;isolation:isolate;pointer-events:none;box-shadow:0 0 0 1.3px var(--ink)}
+:host([scenery]) .optic:before,:host([scenery]) .optic:after{content:'';position:absolute;inset:0;background-size:100% 100%}
+:host([scenery]) .optic:before{background-image:url(../art/iris/cosmos.webp);opacity:calc(var(--exposure) * var(--air))}
+:host([scenery]) .optic:after{background-image:url(../art/iris/observatory.webp)}
+:host([scenery]) .optic img{width:calc(151% * var(--scale));left:50%;top:47%;filter:drop-shadow(0 0 4px #fff7)}
+:host([scenery]) .perch{overflow:hidden;margin:-9px;padding:calc(clamp(89px,34cqw,118px) + 9px) 9px 9px}
+:host([scenery]) .bank{--vista:clamp(84px,32cqw,112px);border-radius:3px 3px 13px 13px}
+:host([scenery]) .bank:before,:host([scenery]) .sky{content:'';display:block;position:absolute;bottom:100%;left:-1px;right:-1px;height:var(--vista);pointer-events:none}
+:host([scenery]) .bank:before{z-index:1;background:url(../art/squall/village.webp) center bottom/100% 100% no-repeat}
+:host([scenery]) .sky{z-index:-1;opacity:var(--air)}
+:host([scenery]) .sky i{position:absolute;inset:0;background-size:100% 100%;opacity:0;transition:opacity .28s ease-in-out}
+:host([scenery]) .sky i:first-child{background-image:url(../art/squall/clear.webp)}
+:host([scenery]) .sky i:nth-child(2){background-image:url(../art/squall/cloud.webp)}
+:host([scenery]) .sky i:nth-child(3){background-image:url(../art/squall/storm.webp)}
+.bank:has([value="clear"]:checked) .sky i:first-child,.bank:has([value="cloud"]:checked) .sky i:nth-child(2),.bank:has([value="storm"]:checked) .sky i:nth-child(3){opacity:1}
+:host([scenery]) .selected{clip-path:inset(-200px -65% calc(100% + 6px) -65%)}
+:host([scenery]) .selected img{width:calc(169% * var(--scale));bottom:calc(100% - 11px);filter:drop-shadow(0 0 2px #fff9)}
+:host([scenery]) .bank input:checked+span:before{width:27%;left:36.5%;top:-1px;height:4px}
+@media(prefers-reduced-motion:reduce){:host([scenery]) .sky i{transition:none}}
+
+/* The actors stay in the model town. Only the actual playhead, dial pointer
+   and checked segment move directly with the hand. */
+.creature,.rain{position:absolute;pointer-events:none;display:none}
+.alive .creature,.alive .rain{display:block}
+.alive .head img,.alive .optic img,.alive .selected{display:none}
+.rail .creature{height:calc(var(--strip) * 1.18 * var(--scale));width:auto;left:50%;top:calc(var(--strip) * 1.012);transform:translate(-50%,-94%);filter:drop-shadow(0 0 1px #fff9)}
+.optic .creature{width:calc(151% * var(--scale));height:auto;left:50%;top:47%;transform:translate(-50%,-40%);filter:drop-shadow(0 0 3px #fff7)}
+.bank .creature{width:calc(63% * var(--scale));height:auto;left:46%;bottom:calc(100% - 23px);transform:translateX(-50%);clip-path:inset(0 0 23px 0);filter:drop-shadow(0 0 2px #fff7)}
+.sky .rain{inset:0;width:100%;height:100%;mask-image:linear-gradient(transparent,#000 29%,#000)}
+
+.effects{display:block;position:absolute;pointer-events:none;left:0;width:100%;z-index:2}
+.rail .effects{top:0;height:var(--strip);z-index:1;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.optic .effects{top:0;height:100%}
+.bank .effects{bottom:100%;height:var(--vista)}
+:host([scenery]) .bank.district:before{background-image:url(../art/squall/clearing.webp)}
+:host([scenery]) .optic.district:after{background-image:url(../art/iris/mountains.webp)}
+
+/* Poster lettering is decorative. The original text stays in the labels. */
+.plain{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.typeset .print{height:auto;display:block;stroke:none;fill:none;overflow:visible;flex:none}
+.typeset .readout>span{position:relative}
+.typeset .readout .print{width:clamp(77px,34cqw,112px)}
+.typeset .readout output{font:normal clamp(30px,12cqw,41px)/1.12 KaijuTall,Impact,sans-serif;letter-spacing:-.022em}
+.typeset .bank .print{width:clamp(43px,16.4cqw,58px)}
+.typeset .time{font:normal 20px/1 KaijuTall,Impact,sans-serif;letter-spacing:.005em}
+.typeset .time small{font:normal 15px/1 KaijuTall,Impact,sans-serif}
+.typeset .bank span>svg:first-child{width:20px}
+@container(max-width:315px){.typeset .bank .print{width:15.5cqw}.typeset .bank span>svg:first-child{width:17px}.typeset .time{min-width:30px;font-size:18px}}
+/* The village ends at its own horizon. The radios share the pushbutton
+   enamel from Showtime, with room on the paper for the printed labels. */
+:host([scenery]) .bank {
+  padding:0;
+  border:0;
+  border-radius:0;
+  --key:clamp(25px,10.45cqw,37px);
+}
+:host([scenery]) .bank::before,
+:host([scenery]) .bank .sky {left:0;right:0}
+.bank label {
+  border-radius:0;
+  min-width:0;
+  touch-action:manipulation;
+}
+.bank input {z-index:1}
+.bank label span,
+.bank label input:checked+span {
+  height:clamp(48px,16.65cqw,58px);
+  display:grid;
+  grid-template-columns:var(--key) auto;
+  align-content:center;
+  justify-content:center;
+  gap:1.65cqw;
+  background:none;
+  border-radius:0;
+}
+.bank label input:checked+span {color:color-mix(in srgb,var(--red) 87%,var(--ink))}
+.bank label span::before,
+:host([scenery]) .bank label input:checked+span::before {
+  content:"";
+  position:static;
+  grid-area:1 / 1;
+  width:var(--key);
+  height:var(--key);
+  background:url(../art/props.webp) 95.9% 95.7% / 330% 220% no-repeat;
+  border-radius:50%;
+  filter:grayscale(1) brightness(.68) sepia(.17) drop-shadow(0 1px .6px #28130266);
+  z-index:0;
+}
+:host([scenery]) .bank label input:checked+span::before {
+  filter:drop-shadow(0 1px .6px #28130270);
+}
+.typeset .bank label span>svg:first-child {
+  grid-area:1 / 1;
+  justify-self:center;
+  width:calc(var(--key)*.5);
+  height:auto;
+  color:#fff6e2;
+  stroke-width:2.5;
+  filter:drop-shadow(0 1px .6px #19090090);
+}
+.typeset .bank label .print {grid-area:1 / 2;width:min(16.85cqw,59px)}
+.bank label:has(input:focus-visible) {outline:none}
+.bank label:has(input:focus-visible) span::before {outline:2px solid var(--ink);outline-offset:2px}
+.bank label:active span::before,.bank label:active span>svg:first-child {transform:translateY(1px)}
+@media (forced-colors:active) {
+  .bank label input:checked+span {text-decoration:underline}
+  .bank label input:checked+span::before {outline:3px solid Highlight}
+  .bank label:has(input:focus-visible) {outline:2px dashed CanvasText;outline-offset:-2px}
+}
+@media (hover:hover) {
+  .bank label:hover input:not(:checked)+span {color:var(--ink)}
+  .bank label:hover input:not(:checked)+span::before {
+    filter:grayscale(1) brightness(.94) sepia(.17) drop-shadow(0 1px .6px #28130266);
+  }
+}

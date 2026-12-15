@@ -1,0 +1,347 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kaiju-ui",
+  "homepage": "https://kaiju-ui.vercel.app",
+  "items": [
+    {
+      "name": "password",
+      "type": "registry:file",
+      "title": "Kaiju UI Password",
+      "description": "A password field set in a pair of steel blast doors with a monster in the doorway. Helicopters shoot at it as you type; the stronger the password, the further it is driven back and the tighter the doors close. A strong password shuts them and three clasps lock. One file of about 1.6 MB with its artwork inside it, no dependencies, defines <kaiju-password>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "input",
+        "password",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "password/password.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/password.js"
+        }
+      ],
+      "docs": "Kaiju UI Password is a plain script that registers a custom element. Load /kaiju-ui/password.js with a script tag (not a module), then use <kaiju-password></kaiju-password>. Read el.value for the text and listen for input. The text is deliberately left out of form data. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:file",
+      "title": "Kaiju UI Accordion",
+      "description": "A three-row accordion (Story, Cast, Credits). Opening a row tears the paper and a different monster looks out of each: a stone crab, a horned harbor hatchling and a spiny urchin. One file of about 1.7 MB with its artwork inside it, no dependencies, defines <kaiju-accordion>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "accordion",
+        "disclosure",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "accordion/accordion.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/accordion.js"
+        }
+      ],
+      "docs": "Kaiju UI Accordion is a plain script that registers a custom element. Load /kaiju-ui/accordion.js with a script tag (not a module), then use <kaiju-accordion></kaiju-accordion>. Read el.value (\"story\", \"cast\", \"credits\" or \"\") and listen for change. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "progress",
+      "type": "registry:file",
+      "title": "Kaiju UI Progress",
+      "description": "A vertical progress bar: a lattice tower that turns red from the ground up while a small monster climbs it and a helicopter circles the top. At 100% it reaches the top. One file of about 1.2 MB with its artwork inside it, no dependencies, defines <kaiju-progress>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "progress",
+        "loader",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "progress/progress.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/progress.js"
+        }
+      ],
+      "docs": "Kaiju UI Progress is a plain script that registers a custom element. Load /kaiju-ui/progress.js with a script tag (not a module), then use <kaiju-progress value=\"35\"></kaiju-progress>. Set el.value (0 to 100) from your own loader; it fires input and change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "drop",
+      "type": "registry:file",
+      "title": "Kaiju UI File drop",
+      "description": "A file drop. A giant toad holds its mouth open with its tongue laid out as a road, and a small red car carries the file. Drag the car into the mouth, or press it, and the toad eats it. One file of about 0.7 MB with its artwork inside it, no dependencies, defines <kaiju-drop>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "file",
+        "upload",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "drop/drop.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/drop.js"
+        }
+      ],
+      "docs": "Kaiju UI File drop is a plain script that registers a custom element. Load /kaiju-ui/drop.js with a script tag (not a module), then use <kaiju-drop></kaiju-drop>. After a file has been fed, el.value is the File. Nothing is uploaded: the file stays in the page. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "checklist",
+      "type": "registry:file",
+      "title": "Kaiju UI Checklist",
+      "description": "Four checkboxes beside an overhead model of four city blocks, with a one-eyed monster at the crossroads. Check a task and its tentacle comes down on that block; uncheck it and the block is rebuilt. One file of about 1.1 MB with its artwork inside it, no dependencies, defines <kaiju-checklist>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "checkbox",
+        "checklist",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "checklist/checklist.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/checklist.js"
+        }
+      ],
+      "docs": "Kaiju UI Checklist is a plain script that registers a custom element. Load /kaiju-ui/checklist.js with a script tag (not a module), then use <kaiju-checklist name=\"steps\" items=\"Script|Shoot|Edit|Export\"></kaiju-checklist>. el.value is an array of the checked names; it fires change. Works in forms with a name, one entry per checked box. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "radio",
+      "type": "registry:file",
+      "title": "Kaiju UI Showtime",
+      "description": "A radio group of three showtimes under a cinema marquee skyline. Three spiky hatchlings sit along the rooftops; the one for the chosen showing wakes up in front of a red sun and attacks. One file of about 1.8 MB with its artwork inside it, no dependencies, defines <kaiju-radio>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "radio",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "radio/radio.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/radio.js"
+        }
+      ],
+      "docs": "Kaiju UI Showtime is a plain script that registers a custom element. Load /kaiju-ui/radio.js with a script tag (not a module), then use <kaiju-radio name=\"show\" value=\"18:30\"></kaiju-radio>. Read el.value (\"14:00\", \"18:30\" or \"21:45\") and listen for change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "send",
+      "type": "registry:file",
+      "title": "Kaiju UI Send",
+      "description": "A hold-to-confirm button. You are in a cockpit over the city with a monster ahead in front of a red sun. Hold and you fly at it; let go early and you pull away. A full hold sends. One file of about 1.6 MB with its artwork inside it, no dependencies, defines <kaiju-send>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "button",
+        "hold",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "send/send.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/send.js"
+        }
+      ],
+      "docs": "Kaiju UI Send is a plain script that registers a custom element. Load /kaiju-ui/send.js with a script tag (not a module), then use <kaiju-send></kaiju-send>. Hold for about 1.7 s to confirm; it then fires a send event once. Releasing early cancels and fires nothing. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "agent",
+      "type": "registry:file",
+      "title": "Kaiju UI Agent",
+      "description": "A status display for an AI agent with eight states (idle, loading, thinking, working, writing, paused, done, error). A giant one-eyed cicada over a town acts each one out. One file of about 2.1 MB with its artwork inside it, no dependencies, defines <kaiju-agent>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "status",
+        "agent",
+        "loader",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "agent/agent.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/agent.js"
+        }
+      ],
+      "docs": "Kaiju UI Agent is a plain script that registers a custom element. Load /kaiju-ui/agent.js with a script tag (not a module), then use <kaiju-agent value=\"idle\"></kaiju-agent>. Set el.value to idle, loading, thinking, working, writing, paused, done or error as your agent changes state. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "volume",
+      "type": "registry:file",
+      "title": "Kaiju UI Volume",
+      "description": "A volume slider. A monster stands over a street in front of a red sun; the louder the setting, the wider it opens its mouth and the harder the roar hits the buildings. A button plays the roar. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-volume>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "slider",
+        "range",
+        "volume",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "volume/volume.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/volume.js"
+        }
+      ],
+      "docs": "Kaiju UI Volume is a plain script that registers a custom element. Load /kaiju-ui/volume.js with a script tag (not a module), then use <kaiju-volume value=\"62\"></kaiju-volume>. Read el.value (0 to 100); it fires input and change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "Kaiju UI Rating",
+      "description": "A five-step rating made of paper lanterns hung under a shrine-town skyline. The ones you have given are lit red; a shaggy monster behind the rooftops reacts to the score. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-rating>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "rating",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "rating/rating.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/rating.js"
+        }
+      ],
+      "docs": "Kaiju UI Rating is a plain script that registers a custom element. Load /kaiju-ui/rating.js with a script tag (not a module), then use <kaiju-rating value=\"3\"></kaiju-rating>. Read el.value (1 to 5) and listen for change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "night",
+      "type": "registry:file",
+      "title": "Kaiju UI Night",
+      "description": "A switch. On, it is night over a shrine town: lit pagoda windows, a full moon and a giant moth with eyes on its wings. Off, it is day and the moth is gone. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-night>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "switch",
+        "toggle",
+        "dark-mode",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "night/night.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/night.js"
+        }
+      ],
+      "docs": "Kaiju UI Night is a plain script that registers a custom element. Load /kaiju-ui/night.js with a script tag (not a module), then use <kaiju-night value=\"1\"></kaiju-night>. Read el.value (\"1\" on, \"0\" off) and listen for change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "takes",
+      "type": "registry:file",
+      "title": "Kaiju UI Takes",
+      "description": "A number stepper from 0 to 5. Each step adds or removes one many-eyed hatchling from the rooftops, so the count is whoever is standing there. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-takes>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "stepper",
+        "number",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "takes/takes.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/takes.js"
+        }
+      ],
+      "docs": "Kaiju UI Takes is a plain script that registers a custom element. Load /kaiju-ui/takes.js with a script tag (not a module), then use <kaiju-takes value=\"3\"></kaiju-takes>. Read el.value (\"0\" to \"5\") and listen for change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "trim",
+      "type": "registry:file",
+      "title": "Kaiju UI Trim",
+      "description": "A two-handled range slider on a strip of film, for trimming a 30-second clip. A sea serpent holds the start and a stone crab holds the end; move a handle and that side strikes across the bridge between them. One file of about 1.7 MB with its artwork inside it, no dependencies, defines <kaiju-trim>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "range",
+        "slider",
+        "video",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "trim/trim.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/trim.js"
+        }
+      ],
+      "docs": "Kaiju UI Trim is a plain script that registers a custom element. Load /kaiju-ui/trim.js with a script tag (not a module), then use <kaiju-trim value=\"6,24\"></kaiju-trim>. el.value is \"start,end\" in seconds (0 to 30); it fires input and change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "aperture",
+      "type": "registry:file",
+      "title": "Kaiju UI Aperture",
+      "description": "A rotary dial seen from directly overhead. A monster stands in a round plaza ringed by tanks and buildings; as you turn the dial it turns with it and fires beams from its eyes, destroying one target for every stop. One file of about 0.8 MB with its artwork inside it, no dependencies, defines <kaiju-aperture>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "dial",
+        "knob",
+        "slider",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "aperture/aperture.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/aperture.js"
+        }
+      ],
+      "docs": "Kaiju UI Aperture is a plain script that registers a custom element. Load /kaiju-ui/aperture.js with a script tag (not a module), then use <kaiju-aperture value=\"4\"></kaiju-aperture>. el.value is the f-number, one of 22 stops from 1.4 to 16; it fires input and change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "weather",
+      "type": "registry:file",
+      "title": "Kaiju UI Weather",
+      "description": "A three-way choice (clear, cloud, storm) as round enamel keys. Above them a giant owl sits in a forest town and the sky changes to match; when it moves, helicopters and fire trucks turn out and the town takes damage. One file of about 2.1 MB with its artwork inside it, no dependencies, defines <kaiju-weather>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "radio",
+        "segmented",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "weather/weather.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/weather.js"
+        }
+      ],
+      "docs": "Kaiju UI Weather is a plain script that registers a custom element. Load /kaiju-ui/weather.js with a script tag (not a module), then use <kaiju-weather value=\"cloud\"></kaiju-weather>. Read el.value (\"clear\", \"cloud\" or \"storm\") and listen for change. Works in forms with a name. More: https://kaiju-ui.vercel.app"
+    },
+    {
+      "name": "scrub",
+      "type": "registry:file",
+      "title": "Kaiju UI Scrubber",
+      "description": "An audio player: a play button, a waveform to scrub and the time. Above the waveform an express train runs along a viaduct with the playhead, past a giant crab straddling the line, while helicopters attack and buildings burn. One file of about 1.6 MB with its artwork inside it, no dependencies, defines <kaiju-scrub>.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "audio",
+        "player",
+        "slider",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "scrub/scrub.js",
+          "type": "registry:file",
+          "target": "~/public/kaiju-ui/scrub.js"
+        }
+      ],
+      "docs": "Kaiju UI Scrubber is a plain script that registers a custom element. Load /kaiju-ui/scrub.js with a script tag (not a module), then use <kaiju-scrub src=\"track.mp3\"></kaiju-scrub>. With no src it plays its own 14-second track. el.value is the position in seconds; it fires input and change. More: https://kaiju-ui.vercel.app"
+    }
+  ]
+}

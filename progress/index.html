@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju UI: Progress</title>
+<style>
+  :root { --ink: #181713; --paper: #f5f1e7; --red: #dc301d; --mute: #6b665b; }
+  html { background: var(--paper); overflow-x: clip; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; color: var(--ink); font: 400 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(490px, 100vw - 32px); padding: 34px 0 56px; }
+  h1 { margin: 0; font: italic 400 40px/1 KaijuTall, Impact, "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  .sub { margin: 6px 0 0; color: var(--mute); }
+  form { display: grid; justify-items: center; margin: 22px 0 0; padding: 18px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid #18171340; }
+  .hint { margin: 14px 0 0; color: var(--mute); }
+  .said { margin: 12px 0 0; min-height: 1.45em; font: 400 12px/1.45 KaijuWide, "Arial Black", sans-serif; text-transform: uppercase; letter-spacing: .06em; overflow-wrap: anywhere; }
+  .said b { color: var(--red); font-weight: 400; }
+  a { color: inherit; } :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  code { font: 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 1px 5px 2px; border: 1px solid #18171333; border-radius: 3px; }
+  .embed body { place-items: start center; min-height: 0; } .embed h1, .embed .sub, .embed .hint, .embed .said, .embed .back { display: none; } .embed main { padding: 0; } .embed form { margin: 0; padding: 0; border: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Progress</h1>
+  <p class="sub">A progress bar that is a tower being climbed. <code>&lt;kaiju-progress&gt;</code></p>
+  <form>
+    <kaiju-progress id="el" name="progress" value="35"></kaiju-progress>
+  </form>
+  <p class="said" aria-live="polite"></p>
+  <p class="hint">Press Load for a pretend load, or drag up and down on the tower. Arrow keys work too.</p>
+  <p class="hint back"><a href="../gallery/">All sixteen</a> · <a href="https://github.com/finktheartist/kaiju-ui/blob/main/progress/README.md">Docs</a></p>
+</main>
+<script src="progress.js"></script>
+<script>
+// This page's own wiring. The control is all in progress.js.
+// ?embed=1 hides the heading, the hint and the readout.
+const el = document.getElementById('el'), said = document.querySelector('.said');
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+const show = (v) => (v instanceof File ? v.name : Array.isArray(v) ? '[' + v.join(', ') + ']' : v === null || v === '' ? 'nothing' : typeof v === 'number' ? Math.round(v * 100) / 100 : v);
+const say = (why) => { said.innerHTML = '<b>' + why + '</b> &nbsp;value: '; said.append(String(show(el.value))); };
+for (const type of ['input', 'change', 'complete']) el.addEventListener(type, () => say(type));
+document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+say('ready');
+</script>
+</body>
+</html>
